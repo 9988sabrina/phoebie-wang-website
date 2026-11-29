@@ -157,3 +157,9 @@
 - 没做的候选：
   1. apps/birdpal-ios/BirdPal/index.html（iOS 壳子副本）的语言按钮仍是 34px，留给 Bird Pal 线发版时一起改。
   2. 两本小说的亚马逊链接仍是搜索页（`/s?k=…`）而非商品页；没有核实过的 ASIN，不编造，等老板给链接再换。
+
+## 2026-11-29
+- 改了什么（提升转化：亚马逊书籍链接的清晰度）：导航里的 Books & Songs 页（/projects.html）是全站唯一把三本书并排列出的页面，可三张书卡（My Super Dad、The Last Voicemail、The Parcel Nobody Wanted）、正文里的 YouTube 频道链接，以及页脚「Message us through our Etsy shop」这 5 个站外链接都在当前标签页直接跳走，而同一页页脚的「Buy on Amazon」「Shop printables on Etsy」、首页（#80）和 Printables 页（#81）的同类链接都是新标签页打开。统一加上 `target="_blank"`（已有 `rel="noopener"`），访客去亚马逊看完书回来网站还在。纯 HTML 改动，无需改 `?v=`。375px 复查：页面 375px 无横向溢出，三张书卡点击区 351×172–193px，46 个测试全过。PR 号见 claude/daily-2026-11-29 合并记录。
+- 没做的候选：
+  1. apps/birdpal-ios/BirdPal/index.html（iOS 壳子副本）的语言按钮仍是 34px，留给 Bird Pal 线发版时一起改。
+  2. 两本小说的亚马逊链接仍是搜索页（`/s?k=…`）而非商品页；没有核实过的 ASIN，不编造，等老板给链接再换。
