@@ -1542,11 +1542,28 @@ function printPages(){
       ex:nameBox()+box("D. Make your own tune","Draw 6 notes you like. Write each letter on the line.",STF.svg(Array.from({length:6},()=>({line:1}))))+box("Play it!","Play your tune. Is it happy or sleepy? Which dynamic fits (p, mf, f)?",`<div class="pp-q">Dynamic: ${bl(60)} &nbsp; Tempo word (Allegro / Andante / Adagio): ${bl(90)}</div>`),
       key:A8.map(letter).join(" ")+" (tune: answers vary)"}
     ];
-    const kn=pi%KN.length,K=KN[kn];
+    const dayN=Math.floor((new Date(TODAY+"T12:00")-new Date("2026-11-22T12:00"))/864e5);const kn=((dayN%KN.length)+KN.length)%KN.length,K=KN[kn];
+    const RV=[["Middle C sits on a ledger line ___ the treble staff.","below"],["Treble lines from the bottom: E G B D ___","F"],["The treble spaces spell the word ___","FACE"],
+     ["Whole note = ___ beats","4"],["Half note = ___ beats","2"],["Dotted half note = ___ beats","3"],
+     ["A quarter rest lasts ___ beat(s)","1"],["A tie joins two notes of the ___ pitch","same"],["A half rest sits on the ___ line (1st, 3rd or 5th?)","3rd (middle)"],
+     ["The top number of 3/4 tells how many ___ are in a bar","beats"],["In 4/4 the quarter note gets ___ beat(s)","1"],["Which time signature has 2 beats in a bar?","2/4"],
+     ["A sharp ___ a note by a half step (raises or lowers?)","raises"],["E to F is a ___ step","half"],["A flat ___ a note (raises or lowers?)","lowers"],
+     ["Major scale pattern: W W H W W W ___","H"],["The only sharp in G major is ___","F#"],["C major has ___ sharps or flats","none"],
+     ["D major has two sharps: F# and ___","C#"],["F major has one flat: ___","Bb"],["The relative minor of C major is ___","A minor"],
+     ["C up to E is a ___","3rd"],["C up to G is a ___","5th"],["C up to C is an ___","octave"],
+     ["C triad: C E ___","G"],["G triad: G B ___","D"],["Playing chord notes one at a time = a ___ chord","broken"],
+     ["p means ___ (soft or loud?)","soft"],["cresc. means gradually ___","louder"],["staccato means ___","short"],
+     ["Allegro means ___","fast"],["rit. means ___","slow down"],["fermata means ___","hold longer"],
+     ["The thumb is finger number ___","1"],["Right hand C position: finger 5 plays ___","G"],["Good hand shape: ___ fingers (curved or flat?)","curved"],
+     ["The key with no sharps or flats is ___ major","C"],["A dotted half note = ___ beats","3"],["Treble lines from the bottom: E G B D ___","F"]];
+    const pk=(kn+KN.length-1)%KN.length,rv=RV.slice(pk*3,pk*3+3);
     B.push("<!--hard-->"+hdr("Piano · Grade 1–2 knowledge 钢琴知识",`Topic ${kn+1} of ${KN.length}: ${K.t} · about 10 minutes · pencil`));
-    B.push(K.learn);B.push(K.ex);
+    B.push(K.learn);
+    if(kn===0)B.push(box("Bass clef 低音谱号","The left hand usually reads the bass clef",`<div class="pp-q"><b>Lines</b> (bottom to top): G B D F A — “<i>Good Boys Do Fine Always</i>”. &nbsp; <b>Spaces</b>: A C E G — “<i>All Cows Eat Grass</i>”. &nbsp; Middle C sits on a little line <b>above</b> the bass staff. The two dots of the bass clef hug the <b>F</b> line (4th line).</div><div class="pp-q" style="margin-top:4px"><b>1.</b> The bottom line of the bass staff is ${bl(30)}. &nbsp; <b>2.</b> The top space of the bass staff is ${bl(30)}. &nbsp; <b>3.</b> The F line is the ${bl(40)} line (count up).</div>`));
+    B.push(K.ex);
+    B.push(box("Review · yesterday's topic",KN[pk].t,Q(rv.map(x=>x[0]))));
     B.push(box("Play today's song","See the Piano tab",`<div class="pp-q">${esc(PL.t)} — play it slowly, hands separate first, then together. □ done</div>`));
-    pianoKey=`<div class="pp-key"><b>Piano (${esc(K.t.split(" ")[0])}…):</b> ${K.key}</div>`}
+    pianoKey=`<div class="pp-key"><b>Piano (${esc(K.t.split(" ")[0])}…):</b> ${K.key}${kn===0?" &nbsp; Bass: 1) G 2) G 3) 4th":""} &nbsp; <b>Review:</b> ${rv.map((x,i)=>(i+1)+") "+esc(x[1])).join("  ")}</div>`}
   // ---- Answer key ----
   B.push("<!--hard-->"+hdr("Answer key (for parents)","Check without telling her the answer first. If one is wrong, ask her for the first small step."));
   M.sec.forEach(sc=>{if(sc.explain)B.push(`<div class="pp-key"><b>${sc.title}:</b> answers vary — look for a clear reason that uses numbers.</div>`);else B.push(`<div class="pp-key"><b>${sc.title}:</b> ${sc.list.map(q=>`${q.n}. ${esc(q.show)}`).join(" &nbsp;·&nbsp; ")}</div>`)});
