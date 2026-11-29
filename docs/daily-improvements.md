@@ -158,6 +158,12 @@
   1. apps/birdpal-ios/BirdPal/index.html（iOS 壳子副本）的语言按钮仍是 34px，留给 Bird Pal 线发版时一起改。
   2. 两本小说的亚马逊链接仍是搜索页（`/s?k=…`）而非商品页；没有核实过的 ASIN，不编造，等老板给链接再换。
 
+## 2026-11-29
+- 改了什么（提升转化：亚马逊书籍链接的清晰度）：导航里的 Books & Songs 页（/projects.html）是全站唯一把三本书并排列出的页面，可三张书卡（My Super Dad、The Last Voicemail、The Parcel Nobody Wanted）、正文里的 YouTube 频道链接，以及页脚「Message us through our Etsy shop」这 5 个站外链接都在当前标签页直接跳走，而同一页页脚的「Buy on Amazon」「Shop printables on Etsy」、首页（#80）和 Printables 页（#81）的同类链接都是新标签页打开。统一加上 `target="_blank"`（已有 `rel="noopener"`），访客去亚马逊看完书回来网站还在。纯 HTML 改动，无需改 `?v=`。375px 复查：页面 375px 无横向溢出，三张书卡点击区 351×172–193px，46 个测试全过。PR 号见 claude/daily-2026-11-29 合并记录。
+- 没做的候选：
+  1. apps/birdpal-ios/BirdPal/index.html（iOS 壳子副本）的语言按钮仍是 34px，留给 Bird Pal 线发版时一起改。
+  2. 两本小说的亚马逊链接仍是搜索页（`/s?k=…`）而非商品页；没有核实过的 ASIN，不编造，等老板给链接再换。
+
 ## 2026-11-11（PR #49，11-18 在最新 main 上重做）
 - 改了什么（删掉一个多余的东西）：product.html 是一个没有任何页面链到的孤儿页，内容还是旧方案（「Coming soon · 需家长审核」「USD 4.99 测试价」「Payhip 交付」「[parent-managed email required]」），和现在「Etsy $1.99 即时下载」的真实卖法矛盾，却仍在 sitemap 里、允许被 Google 索引。改为 noindex 并移出 sitemap，文件保留；tests/site.test.js 的索引/noindex 清单同步更新。无 CSS/JS 改动，不需要动 ?v=。45 个测试全过。PR #49。
 - 说明：#49 原本捆了当时未合并的 #47、#48；一周后 main 已通过其他 PR 落地了面包屑 44px 修复，首页也已改版（#66），#47/#48 已过时，可直接关闭。#49 改为只含 product.html 这一件事。
