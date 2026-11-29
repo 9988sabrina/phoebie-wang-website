@@ -480,12 +480,12 @@ const G={
    const op=add?"+":"−";return{prompt:`${a.toFixed(1)} ${op} ${b.toFixed(2)} = ?`,ans,show:ans.toFixed(2),steps:[
     {say:`Line up the decimal points. Write ${a.toFixed(1)} with two decimal places.`,choices:[a.toFixed(2),(a/10).toFixed(2),(a*10).toFixed(1)],ok:a.toFixed(2)},
     {say:`Now ${add?"add":"subtract"} ${a.toFixed(2)} ${op} ${b.toFixed(2)} column by column. Write the answer.`}]}},
- mulMulti(r){let A=r()<.5?ri(r,1001,9899):ri(r,101,989);if(r()<.3)A=Math.floor(A/100)*100+ri(r,1,9);let B;do{B=ri(r,12,98)}while(B%10===0);const o=B%10,t=B-o;
+ mulMulti(r){let A=r()<.2?ri(r,1001,9899):ri(r,101,989);if(r()<.3)A=Math.floor(A/100)*100+ri(r,1,9);let B;do{B=ri(r,12,98)}while(B%10===0);const o=B%10,t=B-o;
    return{prompt:`${A} × ${B} = ?`,ans:A*B,show:(A*B).toLocaleString("en-US"),steps:[
     {say:`First partial product: ${A} × ${o} = ?`,input:true,ok:A*o},
     {say:`Second partial product: ${A} × ${t} = ?`,input:true,ok:A*t},
     {say:`Add the two partial products. Write the answer.`}]}},
- div2(r){let d;do{d=ri(r,14,68)}while(d%10===0);const q=ri(r,24,199);const rem=r()<.5?0:ri(r,1,d-1);const n=d*q+rem;
+ div2(r){let d;do{d=ri(r,14,68)}while(d%10===0);const q=ri(r,Math.max(12,Math.ceil(300/d)),Math.min(199,Math.floor(9000/d)-1));const rem=r()<.5?0:ri(r,1,d-1);const n=d*q+rem;
    if(rem===0)return{prompt:`${n.toLocaleString("en-US")} ÷ ${d} = ?`,ans:q,show:q,steps:[
      {say:`${d} × 10 = ${d*10}. Is the answer more than 10?`,choices:["Yes","No"],ok:n>d*10?"Yes":"No"},
      {say:`Use friendly numbers: about ${Math.round(d/10)*10} × ? ≈ ${n}. Make a guess, then check it by multiplying by ${d}. Write the answer.`}]};
