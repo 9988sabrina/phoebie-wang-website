@@ -376,7 +376,12 @@ const G={
    const ans=d/Math.pow(10,p);return{prompt:`What is the value of the digit ${d} in ${w}.${ds.slice(1).join("")}?`,ans,show:fmt(ans),steps:[
     {say:`Which place is the ${d} in?`,choices:PLACES,ok:PLACES[p-1]},
     {say:`So its value is ${d} ${PLACES[p-1]}. Write it as a decimal (like 0.0_).`}]}},
- decMul(r){const a=ri(r,2,9),b=ri(r,12,98);const ans=a*b/1000;
+ decMul(r){const hard=r()<.6;if(hard){const A=ri(r,12,99),B=ri(r,12,69);const ans=A*B/1000;const x=(A/10).toFixed(1),y=(B/100).toFixed(2);
+     return{prompt:`${x} × ${y} = ?`,ans,show:fmt(ans),steps:[
+      {say:`Ignore the decimal points. ${A} × ${B} = ?`,input:true,ok:A*B},
+      {say:`Count decimal places: ${x} has 1, ${y} has 2. Total?`,choices:["1","2","3","4"],ok:"3"},
+      {say:`Move the decimal point 3 places left in ${A*B}. Write the answer.`}]}}
+   const a=ri(r,2,9),b=ri(r,12,98);const ans=a*b/1000;
    return{prompt:`0.${a} × 0.${String(b).padStart(2,"0")} = ?`,ans,show:fmt(ans),steps:[
     {say:`Ignore the decimal points. ${a} × ${b} = ?`,input:true,ok:a*b},
     {say:`Count decimal places: 0.${a} has 1, 0.${b} has 2. Total?`,choices:["1","2","3","4"],ok:"3"},
@@ -384,18 +389,41 @@ const G={
  cToF(r){const c=ri(r,10,35);const ans=(c*18+320)/10;
    return{prompt:`${c}°C = ? °F   (F = C × 9 ÷ 5 + 32)`,ans,show:fmt(ans),steps:[
     {say:`${c} × 9 = ?`,input:true,ok:c*9},{say:`${c*9} ÷ 5 = ?`,input:true,ok:c*9/5},{say:`Now + 32. Write the answer.`}]}},
- fracAdd(r){const b=pick(r,[2,3,4,6]),k=pick(r,b===6?[2]:b===4?[2,3]:[2,3,4]);const d=b*k;const a=ri(r,1,b-1),c=ri(r,1,d-1);
-   const n=a*k+c;return{prompt:`${a}/${b} + ${c}/${d} = ?   (simplest form)`,ans:n/d,frac:[n,d],show:fracStr(n,d),steps:[
-    {say:`What denominator can both fractions use?`,input:true,ok:d},
-    {say:`${a}/${b} = ?/${d}`,input:true,ok:a*k},
-    {say:`Add the tops: ${a*k} + ${c} = ?`,input:true,ok:n},
-    {say:`${n}/${d}. Simplify it, and if the top is bigger, make a mixed number.`}]}},
- fracSub(r){const b=pick(r,[2,3,4,6]),k=pick(r,b===6?[2]:b===4?[2,3]:[2,3,4]);const d=b*k;let a,c;do{a=ri(r,1,b-1);c=ri(r,1,d-1)}while(a*k<=c);
-   const n=a*k-c;return{prompt:`${a}/${b} − ${c}/${d} = ?   (simplest form)`,ans:n/d,frac:[n,d],show:fracStr(n,d),steps:[
-    {say:`What denominator can both fractions use?`,input:true,ok:d},
-    {say:`${a}/${b} = ?/${d}`,input:true,ok:a*k},
-    {say:`Subtract the tops: ${a*k} − ${c} = ?`,input:true,ok:n},
-    {say:`${n}/${d}. Simplify it if you can.`}]}},
+ fracAdd(r){const L2=(x,y)=>x*y/gcd(x,y);const P=[[2,3],[3,4],[2,5],[3,5],[4,5],[5,6],[3,8],[4,7],[2,7],[5,8],[3,10],[6,7]];
+   const mix=r()<.35,un=r()<.7;let b,d;if(un){[b,d]=pick(r,P);if(r()<.5)[b,d]=[d,b]}else{b=pick(r,[4,6,8,9,10,12]);const ds=[2,3,4,6].filter(x=>b%x===0&&x!==b);d=pick(r,ds.length?ds:[b/2])}
+   const L=L2(b,d),kb=L/b,kd=L/d;const a=ri(r,1,b-1),c=ri(r,1,d-1);
+   if(mix){const w1=ri(r,1,4),w2=ri(r,1,3);const n=a*kb+c*kd;const T=(w1+w2)*L+n;
+     return{prompt:`${w1} ${a}/${b} + ${w2} ${c}/${d} = ?   (simplest form)`,ans:T/L,frac:[T,L],show:fracStr(T,L),steps:[
+      {say:`Add the whole numbers first: ${w1} + ${w2} = ?`,input:true,ok:w1+w2},
+      {say:`What denominator can both fractions use?`,input:true,ok:L},
+      {say:`${a}/${b} = ?/${L}`,input:true,ok:a*kb},
+      {say:`${c}/${d} = ?/${L}`,input:true,ok:c*kd},
+      {say:`Add the fraction parts: ${a*kb} + ${c*kd} = ?`,input:true,ok:n},
+      {say:`${w1+w2} and ${n}/${L}. If the top is bigger than ${L}, carry 1 to the whole number. Simplify, then write the answer.`}]}}
+   const n=a*kb+c*kd;return{prompt:`${a}/${b} + ${c}/${d} = ?   (simplest form)`,ans:n/L,frac:[n,L],show:fracStr(n,L),steps:[
+    {say:`What denominator can both fractions use?`,input:true,ok:L},
+    {say:`${a}/${b} = ?/${L}`,input:true,ok:a*kb},
+    {say:`${c}/${d} = ?/${L}`,input:true,ok:c*kd},
+    {say:`Add the tops: ${a*kb} + ${c*kd} = ?`,input:true,ok:n},
+    {say:`${n}/${L}. Simplify it, and if the top is bigger, make a mixed number.`}]}},
+ fracSub(r){const L2=(x,y)=>x*y/gcd(x,y);const P=[[2,3],[3,4],[2,5],[3,5],[4,5],[5,6],[3,8],[4,7],[2,7],[5,8],[3,10],[6,7]];
+   const mix=r()<.35,un=r()<.7;let b,d;if(un){[b,d]=pick(r,P);if(r()<.5)[b,d]=[d,b]}else{b=pick(r,[4,6,8,9,10,12]);const ds=[2,3,4,6].filter(x=>b%x===0&&x!==b);d=pick(r,ds.length?ds:[b/2])}
+   const L=L2(b,d),kb=L/b,kd=L/d;
+   if(mix){let w1,a,c,w2;do{w1=ri(r,2,6);w2=ri(r,1,w1-1);a=ri(r,1,b-1);c=ri(r,1,d-1)}while(false);const n1=w1*L+a*kb,n2=w2*L+c*kd;const T=n1-n2;
+     if(T<=0)return G.fracSub(r);
+     return{prompt:`${w1} ${a}/${b} − ${w2} ${c}/${d} = ?   (simplest form)`,ans:T/L,frac:[T,L],show:fracStr(T,L),steps:[
+      {say:`What denominator can both fractions use?`,input:true,ok:L},
+      {say:`Write ${w1} ${a}/${b} as an improper fraction over ${L}. What is the top?`,input:true,ok:n1},
+      {say:`Write ${w2} ${c}/${d} as an improper fraction over ${L}. What is the top?`,input:true,ok:n2},
+      {say:`Subtract the tops: ${n1} − ${n2} = ?`,input:true,ok:T},
+      {say:`${T}/${L}. Simplify it, and if the top is bigger, make a mixed number.`}]}}
+   let a,c;do{a=ri(r,1,b-1);c=ri(r,1,d-1)}while(a*kb<=c*kd);
+   const n=a*kb-c*kd;return{prompt:`${a}/${b} − ${c}/${d} = ?   (simplest form)`,ans:n/L,frac:[n,L],show:fracStr(n,L),steps:[
+    {say:`What denominator can both fractions use?`,input:true,ok:L},
+    {say:`${a}/${b} = ?/${L}`,input:true,ok:a*kb},
+    {say:`${c}/${d} = ?/${L}`,input:true,ok:c*kd},
+    {say:`Subtract the tops: ${a*kb} − ${c*kd} = ?`,input:true,ok:n},
+    {say:`${n}/${L}. Simplify it if you can.`}]}},
  fracDiv(r){const w=ri(r,2,5);let b,a;do{b=ri(r,3,12);a=ri(r,1,b-1)}while(gcd(a,b)>1||gcd(a,w)>1);
    return{prompt:`${a}/${b} ÷ ${w} = ?`,ans:a/(b*w),frac:[a,b*w],show:fracStr(a,b*w),steps:[
     {say:`Dividing by ${w} is the same as multiplying by…`,choices:[`${w}`,`1/${w}`,`${w}/1`],ok:`1/${w}`},
@@ -408,11 +436,22 @@ const G={
    return{prompt:`Order from least to greatest: ${nums.join(",  ")}`,choice:shuffle(r,[...all]),ans:ok,show:ok,steps:[
     {say:`Give each one 3 decimal places: ${p3.join(", ")}. Which is smallest?`,choices:nums,ok:sorted[0]},
     {say:`Which is greatest?`,choices:nums,ok:sorted[2]},{say:`Now pick the right order.`}]}},
- volume(r){const l=ri(r,2,9),w=ri(r,2,8),h=ri(r,2,7);
+ volume(r){if(r()<.4){const l=ri(r,3,9),w=ri(r,2,6),h1=ri(r,3,8),h2=ri(r,2,6),l2=ri(r,2,l-1);const v1=l*w*h1,v2=l2*w*h2;
+     return{prompt:`A solid is made of two boxes stuck together. Box 1 is ${l} cm × ${w} cm × ${h1} cm. Box 2 is ${l2} cm × ${w} cm × ${h2} cm. What is the total volume in cubic cm?`,ans:v1+v2,show:(v1+v2)+" cm³",steps:[
+      {say:`Volume of Box 1: ${l} × ${w} × ${h1} = ?`,input:true,ok:v1},
+      {say:`Volume of Box 2: ${l2} × ${w} × ${h2} = ?`,input:true,ok:v2},
+      {say:`Add the two volumes. Write the answer.`}]}}
+   const l=ri(r,3,12),w=ri(r,3,9),h=ri(r,3,9);
    return{prompt:`A box is ${l} cm long, ${w} cm wide and ${h} cm tall. What is its volume in cubic cm?`,ans:l*w*h,show:l*w*h+" cm³",steps:[
     {say:`First find the area of the base: ${l} × ${w} = ?`,input:true,ok:l*w},
     {say:`Volume = base × height. Now multiply by ${h}. Write the answer.`}]}},
- fracMul(r){let a,b,c,d;do{b=ri(r,2,8);d=ri(r,2,9);a=ri(r,1,b-1);c=ri(r,1,d-1)}while(b===d&&a===c);
+ fracMul(r){if(r()<.4){const w=ri(r,1,4),b=pick(r,[2,3,4,5]),a=ri(r,1,b-1),d=pick(r,[2,3,4,5,6,8]),c=ri(r,1,d-1);const n1=w*b+a;const T=n1*c,D=b*d;
+     return{prompt:`${w} ${a}/${b} × ${c}/${d} = ?   (simplest form)`,ans:T/D,frac:[T,D],show:fracStr(T,D),steps:[
+      {say:`Write ${w} ${a}/${b} as an improper fraction. What is the top? (${w} × ${b} + ${a})`,input:true,ok:n1},
+      {say:`Multiply the tops: ${n1} × ${c} = ?`,input:true,ok:T},
+      {say:`Multiply the bottoms: ${b} × ${d} = ?`,input:true,ok:D},
+      {say:`${T}/${D}. Simplify, make a mixed number if the top is bigger, then write the answer.`}]}}
+   let a,b,c,d;do{b=ri(r,3,9);d=ri(r,3,10);a=ri(r,1,b-1);c=ri(r,1,d-1)}while(b===d&&a===c);
    return{prompt:`${a}/${b} × ${c}/${d} = ?   (simplest form)`,ans:a*c/(b*d),frac:[a*c,b*d],show:fracStr(a*c,b*d),steps:[
     {say:`Multiply the tops: ${a} × ${c} = ?`,input:true,ok:a*c},
     {say:`Multiply the bottoms: ${b} × ${d} = ?`,input:true,ok:b*d},
@@ -441,12 +480,12 @@ const G={
    const op=add?"+":"−";return{prompt:`${a.toFixed(1)} ${op} ${b.toFixed(2)} = ?`,ans,show:ans.toFixed(2),steps:[
     {say:`Line up the decimal points. Write ${a.toFixed(1)} with two decimal places.`,choices:[a.toFixed(2),(a/10).toFixed(2),(a*10).toFixed(1)],ok:a.toFixed(2)},
     {say:`Now ${add?"add":"subtract"} ${a.toFixed(2)} ${op} ${b.toFixed(2)} column by column. Write the answer.`}]}},
- mulMulti(r){let A=ri(r,101,989);if(r()<.35)A=Math.floor(A/100)*100+ri(r,1,9);let B;do{B=ri(r,12,98)}while(B%10===0);const o=B%10,t=B-o;
+ mulMulti(r){let A=r()<.5?ri(r,1001,9899):ri(r,101,989);if(r()<.3)A=Math.floor(A/100)*100+ri(r,1,9);let B;do{B=ri(r,12,98)}while(B%10===0);const o=B%10,t=B-o;
    return{prompt:`${A} × ${B} = ?`,ans:A*B,show:(A*B).toLocaleString("en-US"),steps:[
     {say:`First partial product: ${A} × ${o} = ?`,input:true,ok:A*o},
     {say:`Second partial product: ${A} × ${t} = ?`,input:true,ok:A*t},
     {say:`Add the two partial products. Write the answer.`}]}},
- div2(r){let d;do{d=ri(r,12,48)}while(d%10===0);const q=ri(r,12,99);const rem=r()<.5?0:ri(r,1,d-1);const n=d*q+rem;
+ div2(r){let d;do{d=ri(r,14,68)}while(d%10===0);const q=ri(r,24,199);const rem=r()<.5?0:ri(r,1,d-1);const n=d*q+rem;
    if(rem===0)return{prompt:`${n.toLocaleString("en-US")} ÷ ${d} = ?`,ans:q,show:q,steps:[
      {say:`${d} × 10 = ${d*10}. Is the answer more than 10?`,choices:["Yes","No"],ok:n>d*10?"Yes":"No"},
      {say:`Use friendly numbers: about ${Math.round(d/10)*10} × ? ≈ ${n}. Make a guess, then check it by multiplying by ${d}. Write the answer.`}]};
