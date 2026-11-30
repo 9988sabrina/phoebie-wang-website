@@ -163,3 +163,9 @@
 - 没做的候选：
   1. apps/birdpal-ios/BirdPal/index.html（iOS 壳子副本）的语言按钮仍是 34px，留给 Bird Pal 线发版时一起改。
   2. 两本小说的亚马逊链接仍是搜索页（`/s?k=…`）而非商品页；没有核实过的 ASIN，不编造，等老板给链接再换。
+
+## 2026-11-30
+- 改了什么（提升转化：Etsy 店铺链接的清晰度）：导航里的 About 页（/about.html）是四个主导航页里最后一个还有 Etsy 链接在当前标签页跳走的：「What we make」里的「Etsy」、「Contact」里的「our Etsy shop」、页脚「Message us through our Etsy shop」这 3 个链接都没有 `target="_blank"`，而同页页脚的「Shop printables on Etsy」以及首页（#80）、Printables（#81）、Books & Songs（#82）的同类链接都是新标签页打开。统一加上 `target="_blank"`（已有 `rel="noopener"`），访客去 Etsy 看完回来网站还在。纯 HTML 改动，无需改 `?v=`。375px 复查：页面 375px 无横向溢出，4 个 Etsy 链接全部 `_blank`（段落内文字链接按惯例不强求 44px），46 个测试全过。全站扫描：27 个页面无死链、无横向溢出、无不达标按钮。PR 号见 claude/daily-2026-11-30 合并记录。
+- 没做的候选：
+  1. product.html 侧栏的「Speed-math pack on Etsy」「All packs in the shop」两个按钮仍在当前标签页打开；该页目前只在 sitemap 里、站内无入口，下次再统一。
+  2. 两本小说的亚马逊链接仍是搜索页（`/s?k=…`）而非商品页；没有核实过的 ASIN，不编造，等老板给链接再换。
