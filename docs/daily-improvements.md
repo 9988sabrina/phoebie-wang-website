@@ -164,6 +164,12 @@
   1. apps/birdpal-ios/BirdPal/index.html（iOS 壳子副本）的语言按钮仍是 34px，留给 Bird Pal 线发版时一起改。
   2. 两本小说的亚马逊链接仍是搜索页（`/s?k=…`）而非商品页；没有核实过的 ASIN，不编造，等老板给链接再换。
 
+## 2026-11-30
+- 改了什么（提升转化：Etsy 店铺链接的清晰度）：导航里的 About 页（/about.html）是四个主导航页里最后一个还有 Etsy 链接在当前标签页跳走的：「What we make」里的「Etsy」、「Contact」里的「our Etsy shop」、页脚「Message us through our Etsy shop」这 3 个链接都没有 `target="_blank"`，而同页页脚的「Shop printables on Etsy」以及首页（#80）、Printables（#81）、Books & Songs（#82）的同类链接都是新标签页打开。统一加上 `target="_blank"`（已有 `rel="noopener"`），访客去 Etsy 看完回来网站还在。纯 HTML 改动，无需改 `?v=`。375px 复查：页面 375px 无横向溢出，4 个 Etsy 链接全部 `_blank`（段落内文字链接按惯例不强求 44px），46 个测试全过。全站扫描：27 个页面无死链、无横向溢出、无不达标按钮。PR 号见 claude/daily-2026-11-30 合并记录。
+- 没做的候选：
+  1. product.html 侧栏的「Speed-math pack on Etsy」「All packs in the shop」两个按钮仍在当前标签页打开；该页目前只在 sitemap 里、站内无入口，下次再统一。
+  2. 两本小说的亚马逊链接仍是搜索页（`/s?k=…`）而非商品页；没有核实过的 ASIN，不编造，等老板给链接再换。
+
 ## 2026-11-11（PR #49，11-18 在最新 main 上重做）
 - 改了什么（删掉一个多余的东西）：product.html 是一个没有任何页面链到的孤儿页，内容还是旧方案（「Coming soon · 需家长审核」「USD 4.99 测试价」「Payhip 交付」「[parent-managed email required]」），和现在「Etsy $1.99 即时下载」的真实卖法矛盾，却仍在 sitemap 里、允许被 Google 索引。改为 noindex 并移出 sitemap，文件保留；tests/site.test.js 的索引/noindex 清单同步更新。无 CSS/JS 改动，不需要动 ?v=。45 个测试全过。PR #49。
 - 说明：#49 原本捆了当时未合并的 #47、#48；一周后 main 已通过其他 PR 落地了面包屑 44px 修复，首页也已改版（#66），#47/#48 已过时，可直接关闭。#49 改为只含 product.html 这一件事。
