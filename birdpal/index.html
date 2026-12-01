@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="apple-itunes-app" content="app-id=6827425095">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta property="og:title" content="Bird Pal Buddies">
 <meta property="og:description" content="Bird Pal Buddies helps you teach your pet bird to talk. Made by Phoebie.">
@@ -220,6 +221,7 @@ h2{font-family:var(--display);font-weight:700;font-size:26px;margin:0;text-align
       <h3 data-i18n="installTitle">Put Bird Pal on your home screen</h3>
       <p class="tip" id="installHow" style="text-align:left;margin:0"></p>
       <button class="big blue" type="button" id="installBtn" hidden data-i18n="installBtn">Install the app</button>
+      <a class="big blue" id="appStoreBtn" hidden href="https://apps.apple.com/app/bird-pal-buddies/id6827425095" target="_blank" rel="noopener" style="text-align:center" data-i18n="appStoreBtn">Get it on the App Store</a>
     </div>
     <details class="grownups">
       <summary data-i18n="grownups">For grown-ups</summary>
@@ -389,7 +391,7 @@ h2{font-family:var(--display);font-weight:700;font-size:26px;margin:0;text-align
     previewTitle:"Record in the Bird Pal app",openBirdPal:"Open Bird Pal",hello:"Hello! My name is Nori",
     noriAria:"Nori, a green bird with orange wings and a red crest",noriDance:"Nori dancing",
     homeTitle:"Let's help your bird learn to talk!",goTeach:"Teach Nori with me",goPractice:"Tap to help your pet bird",goLesson:"Morning lesson by the cage",
-    installTitle:"Put Bird Pal on your home screen",installBtn:"Install the app",grownups:"For grown-ups",
+    appStoreBtn:"Get it on the App Store",installTitle:"Put Bird Pal on your home screen",installBtn:"Install the app",grownups:"For grown-ups",
     g1:"Birds learn words best from people. The app helps with practice; it doesn't replace time together.",
     g2:"Not every bird learns to talk, and that's okay. The streak counts days your child taught, not words learned.",
     g3:"Recordings and progress stay only on this device. Nothing is uploaded. A new phone starts fresh.",
@@ -454,7 +456,7 @@ h2{font-family:var(--display);font-weight:700;font-size:26px;margin:0;text-align
     tryLines:["Almost! My brain is still loading... try one more?","Hmm, not quite. I'm practicing in my head. Again?","I heard you! My mouth is just being shy today."],
     learned:"Nori tried “{w}”! Every try counts.",backLesson:"Back to the lesson",teachAnother:"Teach another word",practiceAgain:"Practice again",
     teachCount:function(v){return "You said it "+v.n+(v.n===1?" time":" times")+" today";},noriSays:"Nori says: ",
-    installIOS:"In Safari, tap the Share button (the square with an arrow), then tap “Add to Home Screen.” Nori's icon will show up with your other apps.",
+    installAppStore:"Bird Pal is on the App Store! Get the iPhone and iPad app for the steadiest recording.",installIOS:"In Safari, tap the Share button (the square with an arrow), then tap “Add to Home Screen.” Nori's icon will show up with your other apps.",
     installOther:"Tap the button to add Bird Pal to this device like a real app.",
     tagPreview:"Claude preview",tagNative:"iPhone/iPad app",tagHome:"home-screen app",tagBrowser:"browser",listSep:", ",
     words:["Hello!","Nori!","Pretty bird!","I love you","Good morning"]
@@ -463,7 +465,7 @@ h2{font-family:var(--display);font-weight:700;font-size:26px;margin:0;text-align
     previewTitle:"在 Bird Pal 应用里录音",openBirdPal:"打开 Bird Pal",hello:"你好！我叫 Nori",
     noriAria:"Nori，一只绿色的鸟，有橙色的翅膀和红色的冠毛",noriDance:"Nori 在跳舞",
     homeTitle:"教你的鸟儿说话吧！",goTeach:"和我一起教 Nori",goPractice:"点一下，帮鸟儿练习",goLesson:"笼子旁的晨间课",
-    installTitle:"把 Bird Pal 放到主屏幕",installBtn:"安装应用",grownups:"给大人看",
+    appStoreBtn:"在 App Store 下载",installTitle:"把 Bird Pal 放到主屏幕",installBtn:"安装应用",grownups:"给大人看",
     g1:"鸟儿最好是跟人学说话。这个应用帮忙练习，但不能代替你们相处的时间。",
     g2:"不是每只鸟都会学说话，这很正常。连续天数记的是孩子教了几天，不是学会了几个词。",
     g3:"录音和进度只保存在这台设备上，不会上传。换新手机会从头开始。",
@@ -528,7 +530,7 @@ h2{font-family:var(--display);font-weight:700;font-size:26px;margin:0;text-align
     tryLines:["差一点！我的小脑袋还在加载中……再来一次？","嗯，还不太对。我在心里偷偷练呢。再来？","我听到你了！只是我的嘴巴今天有点害羞。"],
     learned:"Nori 试着说了“{w}”！每一次尝试都算数。",backLesson:"回到课程",teachAnother:"再教一个词",practiceAgain:"再练一次",
     teachCount:"你今天说了 {n} 遍",noriSays:"Nori 说：",
-    installIOS:"在 Safari 里点“分享”按钮（带箭头的方框），再点“添加到主屏幕”。Nori 的图标就会出现在你的其他应用旁边。",
+    installAppStore:"Bird Pal 已经上架 App Store！下载 iPhone / iPad 版，录音更稳定。",installIOS:"在 Safari 里点“分享”按钮（带箭头的方框），再点“添加到主屏幕”。Nori 的图标就会出现在你的其他应用旁边。",
     installOther:"点按钮，把 Bird Pal 像真正的应用一样装到这台设备上。",
     tagPreview:"Claude 预览",tagNative:"iPhone/iPad 应用",tagHome:"主屏幕应用",tagBrowser:"浏览器",listSep:"、",
     words:["你好！","Nori！","漂亮鸟！","我爱你","早上好"]
@@ -537,7 +539,7 @@ h2{font-family:var(--display);font-weight:700;font-size:26px;margin:0;text-align
     previewTitle:"Graba en la app Bird Pal",openBirdPal:"Abrir Bird Pal",hello:"¡Hola! Me llamo Nori",
     noriAria:"Nori, un pájaro verde con alas naranjas y una cresta roja",noriDance:"Nori bailando",
     homeTitle:"¡Ayudemos a tu pájaro a hablar!",goTeach:"Enseña a Nori conmigo",goPractice:"Toca para ayudar a tu pájaro",goLesson:"Clase de la mañana junto a la jaula",
-    installTitle:"Pon Bird Pal en tu pantalla de inicio",installBtn:"Instalar la app",grownups:"Para adultos",
+    appStoreBtn:"Descárgala en el App Store",installTitle:"Pon Bird Pal en tu pantalla de inicio",installBtn:"Instalar la app",grownups:"Para adultos",
     g1:"Los pájaros aprenden mejor las palabras de las personas. La app ayuda a practicar; no reemplaza el tiempo juntos.",
     g2:"No todos los pájaros aprenden a hablar, y está bien. La racha cuenta los días que tu hijo enseñó, no las palabras aprendidas.",
     g3:"Las grabaciones y el progreso se quedan solo en este dispositivo. No se sube nada. Un teléfono nuevo empieza de cero.",
@@ -602,7 +604,7 @@ h2{font-family:var(--display);font-weight:700;font-size:26px;margin:0;text-align
     tryLines:["¡Casi! Mi cerebro todavía está cargando... ¿otra vez?","Mmm, todavía no. Estoy practicando en mi cabeza. ¿Otra vez?","¡Te oí! Es que hoy mi pico está tímido."],
     learned:"¡Nori intentó decir «{w}»! Cada intento cuenta.",backLesson:"Volver a la clase",teachAnother:"Enseñar otra palabra",practiceAgain:"Practicar otra vez",
     teachCount:function(v){return "Hoy lo dijiste "+v.n+(v.n===1?" vez":" veces");},noriSays:"Nori dice: ",
-    installIOS:"En Safari, toca el botón Compartir (el cuadrado con una flecha) y luego «Agregar a inicio». El ícono de Nori aparecerá con tus otras apps.",
+    installAppStore:"¡Bird Pal ya está en el App Store! Descarga la app para iPhone y iPad, con la grabación más estable.",installIOS:"En Safari, toca el botón Compartir (el cuadrado con una flecha) y luego «Agregar a inicio». El ícono de Nori aparecerá con tus otras apps.",
     installOther:"Toca el botón para agregar Bird Pal a este dispositivo como una app de verdad.",
     tagPreview:"vista previa en Claude",tagNative:"app de iPhone/iPad",tagHome:"app en pantalla de inicio",tagBrowser:"navegador",listSep:", ",
     words:["¡Hola!","¡Nori!","¡Pájaro bonito!","Te quiero","Buenos días"]
@@ -1307,9 +1309,9 @@ h2{font-family:var(--display);font-weight:700;font-size:26px;margin:0;text-align
     if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});}
     var standalone=(window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||navigator.standalone===true;
     if(!standalone){
-      if(isIOS){
-        installMode="ios";$("installHow").textContent=T("installIOS");
-        $("installCard").hidden=false;
+      if(isIOS&&!window.BIRDPAL_NATIVE){
+        installMode="appstore";$("installHow").textContent=T("installAppStore");
+        $("appStoreBtn").hidden=false;$("installCard").hidden=false;
       }
       var deferred=null;
       window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();deferred=e;
@@ -1335,7 +1337,7 @@ h2{font-family:var(--display);font-weight:700;font-size:26px;margin:0;text-align
     document.querySelectorAll(".langbtn").forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.lang===LANG));});
     if(framed)$("previewLine").textContent=pick(T("previewLines"));
     setRecTip();if(canHold&&!recState)setBtn();
-    if(installMode)$("installHow").textContent=T(installMode==="ios"?"installIOS":"installOther");
+    if(installMode)$("installHow").textContent=T(installMode==="appstore"?"installAppStore":installMode==="ios"?"installIOS":"installOther");
     if(!playing)$("play").textContent=T("goPractice");
     setBuildTag();renderStreak();renderWords();renderTeach();renderLessonSetup();
     if(!lesson.running&&!$("lessonRun").hidden&&$("phase").classList.contains("done"))finishTexts();
