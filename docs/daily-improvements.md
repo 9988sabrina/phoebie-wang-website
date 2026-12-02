@@ -175,3 +175,9 @@
 - 没做的候选：
   1. apps/birdpal-ios/BirdPal/index.html（iOS 壳子副本）的语言按钮仍是 34px，留给 Bird Pal 线发版时一起改。
   2. 两本小说的亚马逊链接仍是搜索页（`/s?k=…`）而非商品页；没有核实过的 ASIN，不编造，等老板给链接再换。
+
+## 2026-12-02
+- 改了什么（删掉过季/多余的东西）：首页「Books, songs and the shop」区块底部还挂着一条 🦃「**November extra:** a free Thanksgiving math and 中文 mini-pack」横幅，Printables 页也写着「New for November」。今天已是 12 月 2 日，感恩节早过，首页继续挂 11 月横幅像没撤的节日装饰，分散访客对免费练习和 Etsy/亚马逊入口的注意力。首页横幅整条移除（thanksgiving.html 文件、PDF、nine-trick 和 Printables 页的入口都保留，免费练习包照常可用）；Printables 页那句改成不带月份的「Also free: the Thanksgiving math & 中文 mini-pack」。tests/quality.test.js 原本断言首页必须有该横幅，改为断言 Printables 页仍链到 thanksgiving.html。纯 HTML 改动，未动 CSS/JS，无需改 `?v=`（home.css 里的 .h-holiday 样式先留着，以后节日横幅可复用）。375px 复查：首页与 Printables 页无横向溢出、无 <44px 按钮，46 个测试全过。全站扫描：可索引页面无死链（只有 go/ 下 8 个 noindex 占位页含 `__AFFILIATE_URL__`，站内无入口，照旧不动）。PR 号见 claude/daily-2026-12-02 合并记录。
+- 没做的候选：
+  1. 两本小说的亚马逊链接仍是搜索页（`/s?k=…`）而非商品页；没有核实过的 ASIN，不编造，等老板给链接再换。
+  2. privacy/terms/refunds 三页「Last updated November 5, 2026」是真实日期，不是过季文案，不改。
