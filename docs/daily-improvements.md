@@ -181,3 +181,9 @@
 - 没做的候选：
   1. 两本小说的亚马逊链接仍是搜索页（`/s?k=…`）而非商品页；没有核实过的 ASIN，不编造，等老板给链接再换。
   2. privacy/terms/refunds 三页「Last updated November 5, 2026」是真实日期，不是过季文案，不改。
+
+## 2026-12-03
+- 改了什么（提升转化：Etsy 店铺链接的清晰度）：首页「Practice」区块直接链到的四个免费练习页（five-trick、nine-trick、times-table、thanksgiving）底部「Full packs on Etsy」/「Full packs: $1.99 on Etsy」按钮，以及这四页加 lesson、chickens-rabbits 共 6 页页脚的「our Etsy shop」文字链接，共 10 个 Etsy 链接还在当前标签页直接跳走；而首页（#80）、Printables（#81）、Books & Songs（#82）、About（#83）、商品页（#84）早已统一为新标签页打开。这几页正是「免费练习 → 付费练习包」的转化路径，家长点去 Etsy 看完回来网站还在。统一加上 `target="_blank"`（已有 `rel="noopener"`），并在 tests/quality.test.js 加一条回归测试：11 个主要页面的所有 Etsy 链接必须带 `target="_blank"`。纯 HTML + 测试改动，未动 CSS/JS，无需改 `?v=`。375px 复查：24 个页面无横向溢出、无死链、无 <44px 按钮、无 JS 报错，47 个测试全过。PR 号见 claude/daily-2026-12-03 合并记录。
+- 没做的候选：
+  1. printables.html 的 YouTube 按钮、disclosure.html 的 Etsy 文字链接仍在当前标签页打开，下次再统一。
+  2. 两本小说的亚马逊链接仍是搜索页（`/s?k=…`）而非商品页；没有核实过的 ASIN，不编造，等老板给链接再换。
