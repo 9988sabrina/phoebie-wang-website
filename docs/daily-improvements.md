@@ -187,3 +187,9 @@
 - 没做的候选：
   1. printables.html 的 YouTube 按钮、disclosure.html 的 Etsy 文字链接仍在当前标签页打开，下次再统一。
   2. 两本小说的亚马逊链接仍是搜索页（`/s?k=…`）而非商品页；没有核实过的 ASIN，不编造，等老板给链接再换。
+
+## 2026-12-04
+- 改了什么（提升转化：Etsy 店铺链接的清晰度）：12-03 留下的候选 1——Printables 页（/printables.html，卖 Etsy 打印包的主页面）底部「Watch on YouTube」按钮，以及 Affiliate Disclosure 页（/disclosure.html，页脚每页都链到它）「Message us through our Etsy shop」文字链接，这 2 个站外链接还在当前标签页直接跳走，是全站主要页面里最后两个没统一的。加上 `target="_blank"`（已有 `rel="noopener"`），至此首页 / Printables / Books & Songs / About / 商品页 / 6 个练习页 / Disclosure 的 Etsy 与 YouTube 链接行为全部一致，访客看完回来网站还在。tests/quality.test.js 的回归测试扩到 disclosure.html，并同时覆盖 youtube.com 链接。纯 HTML + 测试改动，未动 CSS/JS，无需改 `?v=`。375px 复查：两页均 375px 无横向溢出，YouTube 按钮 195×57px，47 个测试全过。PR 号见 claude/daily-2026-12-04 合并记录。
+- 没做的候选：
+  1. 两本小说的亚马逊链接仍是搜索页（`/s?k=…`）而非商品页；没有核实过的 ASIN，不编造，等老板给链接再换。
+  2. apps/birdpal-ios/BirdPal/index.html（iOS 壳子副本）的语言按钮仍是 34px，留给 Bird Pal 线发版时一起改。
