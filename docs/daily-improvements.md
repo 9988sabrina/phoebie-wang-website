@@ -193,3 +193,9 @@
 - 没做的候选：
   1. 两本小说的亚马逊链接仍是搜索页（`/s?k=…`）而非商品页；没有核实过的 ASIN，不编造，等老板给链接再换。
   2. apps/birdpal-ios/BirdPal/index.html（iOS 壳子副本）的语言按钮仍是 34px，留给 Bird Pal 线发版时一起改。
+
+## 2026-12-05
+- 改了什么（提升转化：Etsy 店铺链接的清晰度，收尾）：全站扫描发现还有 6 个页面的 10 个 Etsy 链接在当前标签页直接跳走：Privacy / Terms / Refunds 三页正文里的「our Etsy shop」（Refunds 的「Where we sell」也指向店铺）、以及这三页加 Parking Jam / Play / Vet Game 共 6 页页脚的「Message us through our Etsy shop」。它们是 11-30 以来逐页统一后剩下的最后一批，家长在退款政策页点去店铺看完回来网站还在。统一加上 `target="_blank"`（已有 `rel="noopener"`）。同时把 tests/quality.test.js 的回归测试从手写 12 页名单改成自动遍历根目录全部 HTML 页面（并要求至少找到 30 个 Etsy/YouTube 链接），以后任何页面新加的 Etsy/YouTube 链接漏掉 `_blank` 都会被测试拦下，这条线到此收口。纯 HTML + 测试改动，未动 CSS/JS，无需改 `?v=`。375px 复查：30 个页面（sitemap 全部 + 404/旧跳转页）无横向溢出、无死链、无 <44px 按钮、无重复 id、无站内资源 404，47 个测试全过（抽掉一处 `_blank` 验证测试会红）。PR 号见 claude/daily-2026-12-05 合并记录。
+- 没做的候选：
+  1. 两本小说的亚马逊链接仍是搜索页（`/s?k=…`）而非商品页；没有核实过的 ASIN，不编造，等老板给链接再换。
+  2. vetgame/privacy.html 有两个 `<h1>`（英文标题 + 中文标题），属双语排版而非错误，暂不动；apps/birdpal-ios 壳子副本的 34px 语言按钮继续留给 Bird Pal 发版时一起改。
