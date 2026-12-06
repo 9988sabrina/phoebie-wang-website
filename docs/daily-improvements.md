@@ -199,3 +199,9 @@
 - 没做的候选：
   1. 两本小说的亚马逊链接仍是搜索页（`/s?k=…`）而非商品页；没有核实过的 ASIN，不编造，等老板给链接再换。
   2. vetgame/privacy.html 有两个 `<h1>`（英文标题 + 中文标题），属双语排版而非错误，暂不动；apps/birdpal-ios 壳子副本的 34px 语言按钮继续留给 Bird Pal 发版时一起改。
+
+## 2026-12-06
+- 改了什么（修坏掉的东西：手机点击区 <44px）：首页 hero 区主按钮「Start Daily Chinese」下面的次级入口「See kids' printables」是一条裸文字链接，375px 手机上点击区只有 156×20px，远低于 44px 的铁律；而它正是首页通往 Printables 页（再到 Etsy 打印包）的第二条转化路径。给 `home.css` 的 `.hero-secondary a` 加 `display:inline-block;min-height:44px;padding:12px 6px;margin:-12px -6px`，用负外边距抵消内边距，视觉和 hero 高度完全不变（375px 下 hero 仍 1022px、1280px 下仍 649px），但点击区变成 168×50px。`home.css?v=` 从 20261123b 升到 20261206a（index.html、projects.html 两处）。tests/quality.test.js 加一条回归测试锁定 min-height:44px 和负外边距。375px 复查：首页与 projects 页无横向溢出，48 个测试全过。PR 号见 claude/daily-2026-12-06 合并记录。
+- 没做的候选：
+  1. 两本小说的亚马逊链接仍是搜索页（`/s?k=…`）而非商品页；没有核实过的 ASIN，不编造，等老板给链接再换。
+  2. vetgame/index.html 没有 `<h1>`（只有两个 `<h2>`「野生诊所」），属游戏壳页面的排版选择，暂不动。
