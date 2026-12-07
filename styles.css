@@ -13,4 +13,4 @@
 .site-nav a [lang="zh-CN"]{margin-left:.35em}
 
 /* 2026-11-06: tap targets at least 44px on every page (was home/projects only) */
-.menu-button{min-height:44px;min-width:44px}.footer-grid nav a,.footer-grid .link-button{display:inline-flex;align-items:center;min-height:44px}
+.menu-button{min-height:44px;min-width:44px}.footer-grid nav a,.footer-grid .link-button{display:inline-flex;align-items:center;min-height:44px}.legal-note a{display:inline-block;min-height:44px;padding:14px 6px;margin:-14px -6px;line-height:16px}
