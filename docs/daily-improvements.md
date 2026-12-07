@@ -205,3 +205,9 @@
 - 没做的候选：
   1. 两本小说的亚马逊链接仍是搜索页（`/s?k=…`）而非商品页；没有核实过的 ASIN，不编造，等老板给链接再换。
   2. vetgame/index.html 没有 `<h1>`（只有两个 `<h2>`「野生诊所」），属游戏壳页面的排版选择，暂不动。
+
+## 2026-12-07
+- 改了什么（修坏掉的东西：手机点击区 <44px，同时是 Etsy 店铺联系入口）：全站 375px 扫描发现页脚「Questions or a broken page? Message us through our Etsy shop」里的「our Etsy shop」链接在 17 个页面（首页 / Printables 线练习页 / About / 商品页 / 政策页 / 游戏页 / tutor）上点击区只有 81×15px，是全站最后一处低于 44px 铁律的通用元素；页脚导航里的「Shop printables on Etsy」11 月已改到 44px，这条 0.78rem 的小字联系链接漏掉了。给 `styles.css` 加 `.legal-note a{display:inline-block;min-height:44px;padding:14px 6px;margin:-14px -6px;line-height:16px}`，沿用 12-06 的负外边距手法，页脚高度在 375px / 1280px 下完全不变（636/671px 与 188px），链接点击区变成 93×44px。`styles.css?v=` 从 20261121a 升到 20261207a（20 个引用页面）。tests/quality.test.js 加一条回归测试：锁定该规则、要求所有带页脚备注的页面都引用新版 styles.css 且联系链接指向 Etsy 店铺并新标签页打开（抽掉规则测试会红）。375px 复查：26 个页面无横向溢出、无 JS 报错、无站内资源 404，49 个测试全过。PR 号见 claude/daily-2026-12-07 合并记录。
+- 没做的候选：
+  1. 两本小说的亚马逊链接仍是搜索页（`/s?k=…`）而非商品页；没有核实过的 ASIN，不编造，等老板给链接再换。
+  2. 正文段落里的内联文字链接（如 about.html 的「Start Day 1」、five-trick.html 的「double and half lesson」）仍是行内 20px 高，属正文阅读链接而非按钮，暂不动。
