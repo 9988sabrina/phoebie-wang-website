@@ -414,6 +414,13 @@ rt{font-family:var(--latin);font-size:10.5px;color:var(--soft);font-weight:500}
 .ak .z{font-family:var(--hanzi)}
 .akg{columns:2;column-gap:28px}
 
+
+.xw{display:grid;grid-template-columns:1fr 1fr;gap:10px 26px} .xw .word .row{margin-top:3px}
+.xcard{border:2px dashed #2e7d4f;border-radius:10px;padding:14px 20px;font-family:var(--hanzi);font-size:20px;line-height:2.1;background:#fbfdf9}
+.xlines{font-size:13px;line-height:2.3} .xlines p{margin:0}
+.xcard .b,.xlines .b{display:inline-block;border-bottom:1px solid var(--soft);height:1.1em;vertical-align:baseline}
+.b.w3{width:.4in}.b.w4{width:.55in}.b.w5{width:.7in}.b.w6{width:.85in}.b.w8{width:1.1in}.b.w10{width:1.4in}.b.w12{width:1.7in}.b.w14{width:2in}.b.w20{width:3in}.b.w26{width:6.4in}
+.page.xmas .hd .dayno{color:#2e7d4f}
 }</style>
 
 <div class="wrap">
@@ -663,6 +670,35 @@ function oldPick(k,L,weak){ const take=picker(k*733+19), learned=ABC.charsUpTo(M
   const pas=PAS.filter(p=>p.day<L).slice(-1)[0]||null;
   return {words,mp,wchars,read:ss.slice(0,3),trans:ss.slice(3,6),pyw,pas};
 }
+/* ---------- Christmas break (Days 38–59 = Dec 14 – Jan 4 with the default start): one page becomes 圣诞中文 ---------- */
+const XMAS_FROM=38, XMAS_TO=59;
+const XW=[['圣诞节','shèng dàn jié','Christmas'],['圣诞快乐','shèng dàn kuài lè','Merry Christmas'],['新年快乐','xīn nián kuài lè','Happy New Year'],['圣诞树','shèng dàn shù','Christmas tree'],
+['礼物','lǐ wù','gift'],['贺卡','hè kǎ','greeting card'],['雪人','xuě rén','snowman'],['下雪','xià xuě','to snow'],['冬天','dōng tiān','winter'],['放假','fàng jià','to be on holiday'],
+['家人','jiā rén','family'],['回家','huí jiā','to go home'],['星星','xīng xing','star'],['铃铛','líng dang','bell'],['袜子','wà zi','socks; stocking'],['蛋糕','dàn gāo','cake'],
+['火鸡','huǒ jī','turkey'],['饺子','jiǎo zi','dumplings'],['红色','hóng sè','red'],['绿色','lǜ sè','green'],['唱歌','chàng gē','to sing'],['晚会','wǎn huì','evening party'],
+['一起','yì qǐ','together'],['平安夜','píng ān yè','Christmas Eve'],['身体健康','shēn tǐ jiàn kāng','good health'],['万事如意','wàn shì rú yì','all the best'],['心想事成','xīn xiǎng shì chéng','may your wishes come true'],
+['许愿','xǔ yuàn','to make a wish'],['烟花','yān huā','fireworks'],['倒数','dào shǔ','countdown'],['明年','míng nián','next year'],['新年计划','xīn nián jì huà','New Year plan'],
+['谢谢你','xiè xie nǐ','thank you'],['拥抱','yōng bào','hug'],['照片','zhào piàn','photo'],['热巧克力','rè qiǎo kè lì','hot chocolate'],['开心','kāi xīn','happy'],['打开','dǎ kāi','to open'],
+['祝你','zhù nǐ','wishing you'],['好朋友','hǎo péng you','good friend'],['吃大餐','chī dà cān','to have a big meal'],['看电影','kàn diàn yǐng','to watch a movie'],['睡懒觉','shuì lǎn jiào','to sleep in'],['冷','lěng','cold']];
+const isXmas=k=>k>=XMAS_FROM&&k<=XMAS_TO;
+const XTASK=[
+ ['写贺卡','Write a Christmas card',`<div class="xcard"><p>亲爱的 <i class="b w5"></i>：</p><p>祝你圣诞快乐！新年快乐！</p><p>我很想你。我们 <i class="b w8"></i> 一起 <i class="b w8"></i> 吧！</p><p style="text-align:right">你的 <i class="b w5"></i></p></div><div class="note">Give the finished card to someone in the family — read it to them in Chinese.</div>`],
+ ['假期日记','Holiday diary',`<div class="xlines"><p>今天是 <i class="b w4"></i> 月 <i class="b w3"></i> 日，星期 <i class="b w3"></i>。</p><p>今天我 <i class="b w12"></i>。</p><p>我觉得很 <i class="b w6"></i>。</p><p>明天我想 <i class="b w12"></i>。</p></div><div class="note">Characters you can't write yet → write the pinyin. Read your diary aloud once.</div>`],
+ ['说一说','Say it out loud',`<div class="xlines"><p>Pick one photo from today. Say three sentences about it in Chinese, then write them:</p><p>这是 <i class="b w14"></i>。</p><p>我喜欢 <i class="b w14"></i>。</p><p>我们在 <i class="b w14"></i>。</p></div><div class="checks"><span><span class="box"></span> Said it to a family member</span><span><span class="box"></span> Recorded a 15-second video</span></div>`],
+ ['祝福语','Blessings for the family',`<div class="xlines"><p>Learn one blessing for each person. Say it when you see them today.</p>${[['爸爸妈妈','身体健康'],['朋友','圣诞快乐'],['老师','万事如意'],['自己','心想事成']].map(([a,b])=>`<p>${a}：<b style="font-family:var(--hanzi);font-size:22px">${b}</b> <i class="b w10"></i></p>`).join('')}</div><div class="note">Copy each blessing once on the line.</div>`],
+ ['礼物清单','Gift list',`<div class="xlines"><p>Write who gets what — in Chinese.</p>${[1,2,3].map(()=>`<p>我想送 <i class="b w6"></i> 一个 <i class="b w8"></i>，因为 <i class="b w10"></i>。</p>`).join('')}</div>`],
+ ['发一条中文消息','Send a Chinese message',`<div class="xlines"><p>Text a family member or friend in Chinese today. Start from this:</p><p style="font-family:var(--hanzi);font-size:20px">你好！圣诞快乐！你在做什么？我在学中文。</p><p>My message: <i class="b w20"></i></p><p><i class="b w26"></i></p></div><div class="checks"><span><span class="box"></span> Sent</span><span><span class="box"></span> Got a reply</span></div>`],
+];
+function xTree(n){ const filled=Math.floor(n/50), spots=[]; const rows=[1,2,3,4,4,5,1];
+  let id=0; const pts=[[150,62],[132,98],[168,98],[115,138],[150,132],[185,138],[100,180],[135,172],[168,176],[200,182],[88,222],[122,216],[160,220],[198,214],[215,226],[78,262],[112,258],[150,262],[188,256],[222,262]];
+  const balls=pts.map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="11" fill="#fff" stroke="#c8102e" stroke-width="${i<filled?3:1.2}"/><text x="${x}" y="${y+3.5}" font-size="9" text-anchor="middle" fill="${i<filled?'#c8102e':'#b3aaa1'}" font-family="sans-serif">${(i+1)*50}</text>`).join('');
+  return `<svg viewBox="0 0 300 310" style="width:2.15in;height:2.2in"><polygon points="150,20 40,285 260,285" fill="#eaf3ea" stroke="#2e7d4f" stroke-width="3"/><rect x="135" y="285" width="30" height="20" fill="#8a5a3c"/><polygon points="150,2 156,16 171,16 159,25 164,40 150,31 136,40 141,25 129,16 144,16" fill="${n>=1000?'#e0a800':'#fff'}" stroke="#e0a800" stroke-width="2"/>${balls}</svg>`; }
+function xmasPage(k,p){ const i=k-XMAS_FROM, L=ABC.plan(k).L, n=ABC.charsUpTo(L).length;
+  const ws=[0,1,2,3].map(j=>XW[(i*4+j)%XW.length]); const T=XTASK[i%XTASK.length];
+  const A=`<div class="xw">${ws.map(([w,py,en])=>`<div class="word"><div class="pyl">${py.split(' ').map(s=>`<span>${s}</span>`).join('')}</div><div class="row">${[...w].map(c=>tz(c,'trace')).join('')}</div><div class="row">${[...w].map(()=>tz('')).join('')}</div><div class="en">${esc(en)}</div></div>`).join('')}</div>`;
+  return pg(k,p,'圣诞中文','Christmas Chinese',`${sec('A','节日词语','Trace each holiday word, then write it once — read it aloud as you go',A)}
+   ${sec('B',T[0],T[1],T[2])}
+   ${sec('C','中文圣诞树','My Chinese Christmas tree — each ornament = 50 characters learned',`<div style="display:flex;align-items:center;gap:24px">${xTree(n)}<div style="font-size:13px;line-height:1.7"><div style="font-family:var(--hanzi);font-size:20px">我已经认识 <b style="color:var(--red);font-size:30px">${n}</b> 个字了！</div><div>Color the ornaments from <b>50</b> to <b>${Math.floor(n/50)*50}</b> (the bold rings).</div><div>The star lights up at <b>1000</b>.</div><div class="checks" style="margin-top:8px"><span><span class="box"></span> Showed my tree to someone</span></div></div></div>`)}`,'xmas'); }
 function newMore(k,weak){ const N=pickNew(k,weak), L=N.L, d=N.d, Lp=PY[L-1], r=rng(k*41), O=oldPick(k,L,weak), pages=[];
   const sh=shuffle(d.chars,r), m1=sh.slice(0,8), m2=shuffle(d.chars,rng(k*43)).slice(0,8), zu=shuffle(d.chars,rng(k*47)).slice(0,10);
   if(Lp){
@@ -684,7 +720,7 @@ function newMore(k,weak){ const N=pickNew(k,weak), L=N.L, d=N.d, Lp=PY[L-1], r=r
   const F=fillQ(d.sent,k*61);
   pages.push(pg(k,7,'读句子','Read, fill in, translate',`${sec('A','朗读','Read each sentence aloud 3 times — tick a box each time',`<div class="psent">${d.sent.map((s,i)=>`<div><div class="s1"><span class="num">${i+1}</span><span class="rb">${rubyAll(s.zh,s.py)}</span><span class="chk">read<span class="box"></span><span class="box"></span><span class="box"></span></span></div><div class="s1"><span class="num"></span><span class="en">${esc(s.en)}</span></div></div>`).join('')}</div>`)}
     ${sec('B','选字填空','Fold the page to hide part A, then fill each blank',F.html)}${sec('C','英译中','Write it in Chinese (characters, or pinyin for any you can\'t write yet)',transQ(d.sent.slice(0,3)))}`));
-  pages.push(pg(k,8,'连一连','Match',`${sec('A','连一连 · 意思','Draw a line from each character to its meaning',matchQ(m1,k*67,'en'))}${sec('B','连一连 · 拼音','Draw a line from each character to its pinyin',matchQ(m2,k*71+1,'py'))}`));
+  if(isXmas(k)) pages.push(xmasPage(k,8)); else pages.push(pg(k,8,'连一连','Match',`${sec('A','连一连 · 意思','Draw a line from each character to its meaning',matchQ(m1,k*67,'en'))}${sec('B','连一连 · 拼音','Draw a line from each character to its pinyin',matchQ(m2,k*71+1,'py'))}`));
   pages.push(pg(k,9,'复习一','Older characters',`<div class="note"><b>Review from earlier lessons</b>${weak&&weak.length?' — your problem characters come first':''}. Try every item before looking anything up.</div>
     ${sec('A','看拼音，写词语','Words from earlier lessons',wordsGrid(O.words.slice(0,6)))}${sec('B','连一连','Match each character to its pinyin',matchQ(O.mp.slice(0,7),k*73,'py'))}
     ${!O.wchars.length?'':sec('C','默写','Write the character from its meaning and pinyin',`<div class="dict" style="grid-template-columns:repeat(6,1fr)">${O.wchars.map(c=>`<div class="it">${tz('')}<span>${esc(en1(c))} · ${D[c].py}</span></div>`).join('')}</div>`)}`));
@@ -707,7 +743,7 @@ function revMore(k,weak){ const R=pickRev(k,weak), L=R.L, all=ABC.charsUpTo(L), 
   pages.push(pg(k,4,'复习 · 写词语','Pinyin → words',sec('A','看拼音，写词语','Write each word in characters',wordsGrid(words))));
   pages.push(pg(k,5,'复习 · 写字','Handwriting review',`<div class="note">Characters you have learned to write${W.length?' — problem characters first':''}. Follow the stroke order (<b style="color:var(--red)">red</b> = next stroke) → trace → write from memory.</div>${traceGrid(wch)}`));
   pages.push(pg(k,6,'复习 · 组词','Make words',sec('A','组词','Write two words that use each character',zuQ(zu))));
-  pages.push(pg(k,7,'复习 · 连一连','Match',`${sec('A','连一连 · 意思','Character → meaning',matchQ(m1,k*107,'en'))}${sec('B','连一连 · 拼音','Character → pinyin',matchQ(m2,k*109,'py'))}`));
+  if(isXmas(k)) pages.push(xmasPage(k,7)); else pages.push(pg(k,7,'复习 · 连一连','Match',`${sec('A','连一连 · 意思','Character → meaning',matchQ(m1,k*107,'en'))}${sec('B','连一连 · 拼音','Character → pinyin',matchQ(m2,k*109,'py'))}`));
   const F=fillQ(fs,k*113);
   pages.push(pg(k,8,'复习 · 句子','Sentences',`${sec('A','选字填空','Fill each blank from the word bank',F.html)}${tr.length?sec('B','英译中','Write it in Chinese',transQ(tr)):''}`));
   pages.push(pg(k,9,'复习 · 声调','Tones',`${sec('A','圈出正确的读音','Circle the correct tone',toneQ(tq))}${pyw.length?sec('B','标声调','Add the tone marks',toneW(pyw)):''}`));
@@ -729,11 +765,11 @@ function answerDay(k,weak){ const P=ABC.plan(k), z=c=>`<span class="z">${c}</spa
 function answerMore(k,weak){ const z=c=>`<span class="z">${c}</span>`, P=ABC.plan(k);
   const m=(cs,seed,kind)=>cs.map(c=>`${z(c)} ${kind==='py'?D[c].py:esc(en1(c))}`).join('　');
   if(P.rev){ const M=revMore(k,weak);
-    return `<b>P3</b> ${M.rd.map(c=>z(c)+' '+D[c].py).join('　')}<br><b>P4</b> ${M.words.map(c=>`${D[c].wp} = ${z(D[c].w)}`).join('；')}<br><b>P6</b> e.g. ${M.zu.map(c=>z(c)+': '+z(D[c].w)).join('；')}<br><b>P7-A</b> ${m(M.m1,0,'en')}<br><b>P7-B</b> ${m(M.m2,0,'py')}<br><b>P8-A</b> ${M.F.order.map((i,j)=>`${j+1}. ${z(M.fs[i].blank)}`).join('　')}${M.tr.length?`<br><b>P8-B</b> ${M.tr.map(s=>z(s.zh)).join('　')}`:''}<br><b>P9-A</b> ${M.tq.map(c=>z(c)+' '+D[c].py).join('　')}${M.pyw.length?`<br><b>P9-B</b> ${M.pyw.map(([w,p])=>z(w)+' '+p).join('　')}`:''}${M.pas2?`<br><b>P10</b> ${(TF[M.pas2.title]||[]).map(([s,t],i)=>`${i+1}. ${t?'T':'F'}`).join('　')}`:''}`; }
+    return `<b>P3</b> ${M.rd.map(c=>z(c)+' '+D[c].py).join('　')}<br><b>P4</b> ${M.words.map(c=>`${D[c].wp} = ${z(D[c].w)}`).join('；')}<br><b>P6</b> e.g. ${M.zu.map(c=>z(c)+': '+z(D[c].w)).join('；')}${isXmas(k)?'<br><b>P7</b> 圣诞中文 — no fixed answers':`<br><b>P7-A</b> ${m(M.m1,0,'en')}<br><b>P7-B</b> ${m(M.m2,0,'py')}`}<br><b>P8-A</b> ${M.F.order.map((i,j)=>`${j+1}. ${z(M.fs[i].blank)}`).join('　')}${M.tr.length?`<br><b>P8-B</b> ${M.tr.map(s=>z(s.zh)).join('　')}`:''}<br><b>P9-A</b> ${M.tq.map(c=>z(c)+' '+D[c].py).join('　')}${M.pyw.length?`<br><b>P9-B</b> ${M.pyw.map(([w,p])=>z(w)+' '+p).join('　')}`:''}${M.pas2?`<br><b>P10</b> ${(TF[M.pas2.title]||[]).map(([s,t],i)=>`${i+1}. ${t?'T':'F'}`).join('　')}`:''}`; }
   const X=newMore(k,weak), N=X.N, d=N.d, O=X.O, Lp=PY[N.L-1];
   const py=Lp?`${(Lp.type==='i'||Lp.type==='f')?`<b>P4-B</b> ${pyFill(Lp).map(x=>z(x.w)+' '+x.ans).join('　')}<br>`:''}<b>P4-C</b> ${Lp.words.map(([w,p])=>z(w)+' '+p).join('　')}<br><b>P4-D</b> ${Lp.pairs.map(([w,a])=>z(esc(w))+' '+esc(a)).join('　')}<br><b>P4-E</b> ${pyDict(N.L).map(([y,w],i)=>`${i+1}. ${y} ${z(w)}`).join('　')}<br>`
     :`<b>P3</b> ${d.chars.map(c=>z(c)+' '+D[c].py).join('　')}<br><b>P4-A</b> e.g. ${X.zu.map(c=>z(c)+': '+z(D[c].w)).join('；')}<br>`;
-  return `${py}<b>P6</b> ${d.chars.slice(0,15).map(c=>`${D[c].wp} = ${z(D[c].w)}`).join('；')}<br><b>P7-B</b> ${X.F.order.map((i,j)=>`${j+1}. ${z(d.sent[i].blank)}`).join('　')}<br><b>P7-C</b> ${d.sent.slice(0,3).map(s=>z(s.zh)).join('　')}<br><b>P8-A</b> ${m(X.m1,0,'en')}<br><b>P8-B</b> ${m(X.m2,0,'py')}<br><b>P9-A</b> ${O.words.slice(0,6).map(c=>`${D[c].wp} = ${z(D[c].w)}`).join('；')}<br><b>P9-B</b> ${m(O.mp.slice(0,7),0,'py')}<br><b>P9-C</b> ${O.wchars.map(c=>z(c)).join('　')}<br>${O.trans.length?`<b>P10-B</b> ${O.trans.map(s=>z(s.zh)).join('　')}<br>`:''}${O.pyw.length?`<b>P10-C</b> ${O.pyw.slice(0,6).map(([w,p])=>z(w)+' '+p).join('　')}`:''}`; }
+  return `${py}<b>P6</b> ${d.chars.slice(0,15).map(c=>`${D[c].wp} = ${z(D[c].w)}`).join('；')}<br><b>P7-B</b> ${X.F.order.map((i,j)=>`${j+1}. ${z(d.sent[i].blank)}`).join('　')}<br><b>P7-C</b> ${d.sent.slice(0,3).map(s=>z(s.zh)).join('　')}${isXmas(k)?'<br><b>P8</b> 圣诞中文 — no fixed answers':`<br><b>P8-A</b> ${m(X.m1,0,'en')}<br><b>P8-B</b> ${m(X.m2,0,'py')}`}<br><b>P9-A</b> ${O.words.slice(0,6).map(c=>`${D[c].wp} = ${z(D[c].w)}`).join('；')}<br><b>P9-B</b> ${m(O.mp.slice(0,7),0,'py')}<br><b>P9-C</b> ${O.wchars.map(c=>z(c)).join('　')}<br>${O.trans.length?`<b>P10-B</b> ${O.trans.map(s=>z(s.zh)).join('　')}<br>`:''}${O.pyw.length?`<b>P10-C</b> ${O.pyw.slice(0,6).map(([w,p])=>z(w)+' '+p).join('　')}`:''}`; }
 function answersFor(ks,weak){ let pages='';
   for(let i=0;i<ks.length;i+=2){ const part=ks.slice(i,i+2).map(k=>answerDay(k,weak)).join('');
     pages+=`<div class="page"><div class="hd"><div class="l"><span class="dayno">答案</span><span class="ttl">Answer key<small>Day ${ks[i]}${ks.length>1?'–'+ks[Math.min(i+1,ks.length-1)]:''}</small></span></div></div><div class="ak">${part}</div></div>`; }
