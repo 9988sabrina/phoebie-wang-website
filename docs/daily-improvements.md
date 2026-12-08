@@ -211,3 +211,9 @@
 - 没做的候选：
   1. 两本小说的亚马逊链接仍是搜索页（`/s?k=…`）而非商品页；没有核实过的 ASIN，不编造，等老板给链接再换。
   2. 正文段落里的内联文字链接（如 about.html 的「Start Day 1」、five-trick.html 的「double and half lesson」）仍是行内 20px 高，属正文阅读链接而非按钮，暂不动。
+
+## 2026-12-08
+- 改了什么（修坏掉的东西：HTML 缺少语言声明）：全站 22 个 sitemap 页面扫描，发现主导航第一项 Practice 页（/practice/index.html）整份文件没有 `<html>` 标签，也就没有 `lang` 属性（其余页面都是 `<html lang="en">` 或 `lang="zh-CN"`）。没有 `lang`，读屏软件和浏览器翻译/自动断字会按默认语言猜，HTML 校验器也报错。补上 `<html lang="en">`（页面说明、标题、按钮主体是英文，中文为内容）和结尾 `</html>`，页面结构与渲染完全不变（375px 下 scrollWidth 仍 375，10 个 tab 按钮正常，无 JS 报错）。tests/quality.test.js 新增一条回归测试：遍历 sitemap 全部页面，要求以 `<!doctype html><html lang="…">` 开头并以 `</html>` 结尾（去掉修复测试会红）。纯 HTML + 测试改动，未动 CSS/JS，无需改 `?v=`。50 个测试全过。PR 号见 claude/daily-2026-12-08 合并记录。
+- 没做的候选：
+  1. 两本小说的亚马逊链接仍是搜索页（`/s?k=…`）而非商品页；没有核实过的 ASIN，不编造，等老板给链接再换。
+  2. go/*.html 这 8 个已退役的 AI 工具联盟跳转页仍指向占位符 `__AFFILIATE_URL__`（打开会 404），但已 noindex 且全站无任何链接指向它们，按「不删文件」规则不动。
