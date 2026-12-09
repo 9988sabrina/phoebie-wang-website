@@ -217,3 +217,9 @@
 - 没做的候选：
   1. 两本小说的亚马逊链接仍是搜索页（`/s?k=…`）而非商品页；没有核实过的 ASIN，不编造，等老板给链接再换。
   2. go/*.html 这 8 个已退役的 AI 工具联盟跳转页仍指向占位符 `__AFFILIATE_URL__`（打开会 404），但已 noindex 且全站无任何链接指向它们，按「不删文件」规则不动。
+
+## 2026-12-09
+- 改了什么（修坏掉的东西：搜索结果摘要被截断）：全站 23 个 sitemap 页面扫描（375px 无横向溢出、无死链、无 <44px 按钮、无重复 id、无 JS 报错），唯一超标的是 Vet Game 页（/vet-game.html）的 `<meta name="description">` 长 203 字符，远超 Google 约 155–160 字符的摘要上限，也超过仓库测试对主要页面定的 165 上限，搜索结果里会在「diagnose and treat th…」处被截断，语言信息根本显示不出来。改写成 159 字符：「Wild Case Files: a free story vet game for kids. Examine a poorly hedgehog and a rabbit that stopped eating, find the clues, diagnose and treat them. 中文/EN/ES.」（与页面标题和 og:description 用词一致，没有新编内容）。tests/quality.test.js 新增一条回归测试：遍历 sitemap 全部页面，meta description 必须在 50–165 字符之间（改回旧文案测试会红）。纯 HTML + 测试改动，未动 CSS/JS，无需改 `?v=`。375px 复查：页面无横向溢出、无 JS 报错，51 个测试全过。PR 号见 claude/daily-2026-12-09 合并记录。
+- 没做的候选：
+  1. 两本小说的亚马逊链接仍是搜索页（`/s?k=…`）；今天在 amazon.com 搜「The Last Voicemail」只找到其他作者的同名书，没找到 Sabrina Zhang 的商品页，这个搜索页链接实际会把访客带去竞品，等老板给 ASIN/链接再换。
+  2. nine-trick.html（165）和 times-table.html（164）的 description 刚好压在 165 上限，Google 大概率也会截掉最后几个词，但在仓库标准之内，暂不动。
