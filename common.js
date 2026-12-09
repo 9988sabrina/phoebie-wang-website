@@ -15,6 +15,7 @@
     best: "/best-ai-tools.html",
     projects: "/projects.html",
     about: "/about.html",
+    togetherbook: "/togetherbook.html",
     newsletter: "/newsletter.html",
     disclosure: "/disclosure.html",
     go: ""
