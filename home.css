@@ -456,3 +456,17 @@ body[data-page="home"] .offer-card.offer-kids{animation-delay:.3s}
   .book-inner img{width:min(200px,62%)}
 }
 @media(prefers-reduced-motion:reduce){.book-buy:hover{transform:none}}
+
+/* TogetherBook holiday band, under the paperback */
+.tb-home{background:#ffe7c2;border-bottom:3px solid var(--navy)}
+.tb-home-inner{width:var(--wrap);margin:0 auto;padding:clamp(32px,5vw,56px) 0;display:grid;grid-template-columns:minmax(0,1fr) 160px;gap:clamp(16px,4vw,40px);align-items:center}
+.tb-home h2{font-size:clamp(1.8rem,4vw,2.6rem);line-height:1.05;max-width:18ch}
+.tb-home p{margin:12px 0 0;max-width:48ch}
+.tb-home-art{display:block;width:160px;height:auto}
+.tb-home-go{background:var(--navy);color:#fff;box-shadow:4px 4px 0 var(--sun)}
+.tb-home-go:hover{background:var(--coral);color:#fff;transform:translate(-1px,-1px);box-shadow:6px 6px 0 var(--sun)}
+@media(max-width:560px){
+  .tb-home-inner{grid-template-columns:1fr}
+  .tb-home-art{width:140px}
+}
+@media(prefers-reduced-motion:reduce){.tb-home-go:hover{transform:none}}
