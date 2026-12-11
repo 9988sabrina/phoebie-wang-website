@@ -229,3 +229,9 @@
 - 没做的候选：
   1. 两本小说的亚马逊链接仍是搜索页（`/s?k=…`）；12-09 查过 amazon.com 搜「The Last Voicemail」只出其他作者同名书，等老板给 ASIN/链接再换。
   2. 导航第 5 项「Make a book」是唯一没有中文副标的导航项（其余四项都有），属老板昨天的新文案，暂不动，老板定了中文再补。
+
+## 2026-12-11
+- 改了什么（修坏掉的东西：手机点击区 <44px）：用 Playwright 把 24 个 sitemap 页面在 375px 下打开 Menu 实测，发现共用导航（styles.css）的 16 个非首页页面（About / Make a book / lesson / 练习页 / 商品页 / 政策页 / 游戏页等）展开菜单后 5 个导航链接只有 40px 高，桌面端 ≥1041px 时也是 40px；只有首页和 projects 页因 home.css 覆盖才是 48px / 44px。原因是 styles.css 的 `.site-nav a` 只给了 `padding:7px 0`，没有 `min-height`。改成 `display:inline-flex;align-items:center;min-height:44px;padding:0`，并在 ≤900px 媒体查询里加 `.site-nav a{min-height:48px}`，与首页完全一致；桌面头部有 `min-height:92px`，高度不变（实测 92px），手机展开菜单与首页同为 420px。`styles.css?v=` 从 20261210a 升到 20261211a（21 处引用）。tests/quality.test.js 新增回归测试：锁定该规则、48px 手机规则，并要求所有带共用导航的页面引用新版 styles.css（把 styles.css 改回去测试会红，已验证）。375px 复查：24 个页面无横向溢出、无死链、无 <44px 按钮、无重复 id、无 JS 报错，54 个测试全过。PR 号见 claude/daily-2026-12-11 合并记录。
+- 没做的候选：
+  1. 两本小说的亚马逊链接仍是搜索页（`/s?k=…`）；12-09 查过 amazon.com 搜「The Last Voicemail」只出其他作者同名书，等老板给 ASIN/链接再换。
+  2. 导航第 5 项「Make a book」仍是唯一没有中文副标的导航项，属老板的新文案，老板定了中文再补。
