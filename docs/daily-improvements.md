@@ -235,3 +235,9 @@
 - 没做的候选：
   1. 两本小说的亚马逊链接仍是搜索页（`/s?k=…`）；12-09 查过 amazon.com 搜「The Last Voicemail」只出其他作者同名书，等老板给 ASIN/链接再换。
   2. 导航第 5 项「Make a book」仍是唯一没有中文副标的导航项，属老板的新文案，老板定了中文再补。
+
+## 2026-12-12
+- 改了什么（修坏掉的东西：5 个页面没有网站图标）：逐页核对 24 个 sitemap 页面的 `<head>`，发现 privacy.html、terms.html、refunds.html、printables.html（导航第 2 项）和 practice/index.html（导航第 1 项「Practice」）都没有 `<link rel="icon">`，而仓库根目录又没有 favicon.ico 兜底，所以这 5 个页面在浏览器标签页、书签和手机「添加到主屏幕」里显示的是空白默认图标，还会多请求一次 404 的 /favicon.ico。给 5 个页面在 `</title>` 后补上和其他页面一致的 `<link rel="icon" href="favicon.svg" type="image/svg+xml">`（practice/ 用 `../favicon.svg`），Playwright 实测 5 个页面的图标链接都解析到 /favicon.svg 并返回 200，375px 下无横向溢出。tests/quality.test.js 新增回归测试：遍历 sitemap 全部页面，必须有 `<link rel="icon">` 且文件真实存在（去掉任一页面的修复测试会红，已验证）。纯 HTML + 测试改动，未动 CSS/JS，无需改 `?v=`。55 个测试全过。PR 号见 claude/daily-2026-12-12 合并记录。
+- 没做的候选：
+  1. 两本小说的亚马逊链接仍是搜索页（`/s?k=…`），等老板给 ASIN/链接再换；今天容器无法打开 amazon.com 核实 B0HPM4S3K6 商品页是否仍在售。
+  2. 导航第 5 项「Make a book」仍是唯一没有中文副标的导航项，老板定了中文再补。
