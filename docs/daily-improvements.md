@@ -241,3 +241,9 @@
 - 没做的候选：
   1. 两本小说的亚马逊链接仍是搜索页（`/s?k=…`），等老板给 ASIN/链接再换；今天容器无法打开 amazon.com 核实 B0HPM4S3K6 商品页是否仍在售。
   2. 导航第 5 项「Make a book」仍是唯一没有中文副标的导航项，老板定了中文再补。
+
+## 2026-12-14
+- 改了什么（修坏掉的东西：4 个页面分享到 X/Twitter 没有卡片声明）：逐页核对 24 个 sitemap 页面的 `<head>`，发现导航第 1 项 Practice 页（/practice/）、首页「星标」直链的 Parking Jam 页（/parking-jam.html）、以及 /vetgame/ 和 /vetgame/privacy.html 这 4 个页面有 `og:image` 但没有 `<meta name="twitter:card">`，其余 20 页都有。X 的卡片必须有 `twitter:card` 才按大图渲染，这 4 页的链接分享到 X 上要么没有预览、要么只剩小缩略图。按图片形状补上：前两页用 1200×630 的 og-home.jpg → `summary_large_image`；vetgame 两页用正方形 icon-512.png → `summary`（和全站其他页面的写法一致，没有新编内容）。tests/quality.test.js 新增回归测试：遍历 sitemap 全部页面，必须有绝对路径且文件真实存在的 `og:image`，必须有 `twitter:card`，且值与图片形状匹配（抽掉任一页面的修复测试会红，已验证）。纯 HTML + 测试改动，未动 CSS/JS，无需改 `?v=`。375px 复查：4 页无横向溢出；全站扫描 24 页无死链、无重复 id、无站内资源 404，56 个测试全过。PR 号见 claude/daily-2026-12-14 合并记录。
+- 没做的候选：
+  1. 两本小说的亚马逊链接仍是搜索页（`/s?k=…`），等老板给 ASIN/链接再换（容器无法访问 amazon.com 核实）。
+  2. vetgame/privacy.html 还缺 `og:url` 和 `og:type`，属分享元数据的小缺口，下次再补；12-13 的日常改动没有运行记录（仓库里无 claude/daily-2026-12-13 分支）。
