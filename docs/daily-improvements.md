@@ -247,3 +247,9 @@
 - 没做的候选：
   1. 两本小说的亚马逊链接仍是搜索页（`/s?k=…`），等老板给 ASIN/链接再换（容器无法访问 amazon.com 核实）。
   2. vetgame/privacy.html 还缺 `og:url` 和 `og:type`，属分享元数据的小缺口，下次再补；12-13 的日常改动没有运行记录（仓库里无 claude/daily-2026-12-13 分支）。
+
+## 2026-12-15
+- 改了什么（修坏掉的东西：1 个页面分享元数据缺 `og:url` / `og:type`）：逐页核对 24 个 sitemap 页面的 `<head>`，只有 vetgame/privacy.html 既没有 `og:type` 也没有 `og:url`（其余 23 页都有），这是 12-14 留下的候选。没有 `og:url` 时，Facebook/微信/iMessage 等抓取器会退回到抓取时的实际地址，带查询参数或 http 版本分享出去会被当成不同页面，点赞/分享计数分散；没有 `og:type` 时部分抓取器直接回退到最小卡片。按 vetgame/index.html 的写法补上 `og:type=website` 和与 canonical 完全一致的 `og:url`（没有新编内容）。tests/quality.test.js 新增回归测试：遍历 sitemap 全部页面，必须有 `og:type`、必须有 `og:url`，且 `og:url` 同时等于该页 canonical 和 sitemap 里的 loc（抽掉修复测试会红，已验证；顺带确认全站 24 页 og:url/canonical/sitemap 三者完全一致）。纯 HTML + 测试改动，未动 CSS/JS，无需改 `?v=`。Playwright 375px 实测该页宽 375 无横向溢出、无 JS 报错、无资源 404，57 个测试全过。PR 号见 claude/daily-2026-12-15 合并记录。
+- 没做的候选：
+  1. 两本小说的亚马逊链接仍是搜索页（`/s?k=…`），等老板给 ASIN/链接再换（容器无法访问 amazon.com 核实）。
+  2. vetgame/privacy.html 正文里两个 phoebiewang.com 行内文字链接高 20px（段落内链接，不是按钮，全站政策页同类写法一致），是否要加 padding 由老板定。
