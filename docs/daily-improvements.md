@@ -253,3 +253,9 @@
 - 没做的候选：
   1. 两本小说的亚马逊链接仍是搜索页（`/s?k=…`），等老板给 ASIN/链接再换（容器无法访问 amazon.com 核实）。
   2. vetgame/privacy.html 正文里两个 phoebiewang.com 行内文字链接高 20px（段落内链接，不是按钮，全站政策页同类写法一致），是否要加 padding 由老板定。
+
+## 2026-12-16
+- 改了什么（修坏掉的东西：Bird Pal 隐私页没有网站图标、也不在 sitemap 里）：用 html-validate + 自写脚本扫了仓库全部 HTML，发现 birdpal/privacy.html 是公开可索引页（无 noindex、canonical 指向自己、privacy.html 正文链接到它、App Store 隐私链接也指向它），但它既没有 `<link rel="icon">`（12-12 修的 5 个页面只覆盖了 sitemap 内的页面，这页因不在 sitemap 而漏掉；根目录无 favicon.ico 兜底，标签页/书签显示空白图标并多一次 404 请求），也没有列进 sitemap.xml（同类的 vetgame/privacy.html 是在的）。补上 `<link rel="icon" href="icon.svg">`（用 birdpal/ 目录已有的 Nori 图标，与 birdpal/index.html 一致）；sitemap 在 birdpal/ 后加一行 birdpal/privacy.html，这样之前 4 条「遍历 sitemap」的回归测试（favicon / og:image+twitter:card / og:type+og:url / favicon 存在）从此也覆盖它，本地实测全部通过。tests/quality.test.js 新增回归测试：遍历 apps/、go/、tools/ 之外所有 HTML，凡是无 noindex 且 canonical 指向自身的页面必须在 sitemap 里（撤掉修复测试会红，已验证）。纯 HTML/XML + 测试改动，未动 CSS/JS，无需改 `?v=`。Playwright 375px 实测该页宽 375 无横向溢出、图标返回 200、无资源 404，58 个测试全过。PR 号见 claude/daily-2026-12-16 合并记录。
+- 没做的候选：
+  1. 两本小说的亚马逊链接仍是搜索页（`/s?k=…`），等老板给 ASIN/链接再换（容器无法访问 amazon.com 和 phoebiewang.com 核实）。
+  2. trace.js（首页旧版描「学」字的脚本）现在没有任何页面引用，属死文件；按规则不删文件，老板点头后可删。
