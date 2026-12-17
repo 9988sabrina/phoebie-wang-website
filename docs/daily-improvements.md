@@ -259,3 +259,9 @@
 - 没做的候选：
   1. 两本小说的亚马逊链接仍是搜索页（`/s?k=…`），等老板给 ASIN/链接再换（容器无法访问 amazon.com 和 phoebiewang.com 核实）。
   2. trace.js（首页旧版描「学」字的脚本）现在没有任何页面引用，属死文件；按规则不删文件，老板点头后可删。
+
+## 2026-12-17
+- 改了什么（修坏掉的东西：一个页面有两个 `<h1>`）：全站 25 个 sitemap 页面扫描（375px 无横向溢出、无死链、无重复 id、无站内资源 404、无 JS 报错、无图片缺 alt），结构上唯一的问题是 vetgame/privacy.html 上下两段（英文 + 中文）各用了一个 `<h1>`，读屏软件按标题导航时会把中文段当成第二个页面标题，HTML 校验器也会提示。把中文标题改成 `<h2 class="zh-title" lang="zh-CN">`，并在 vetgame/privacy.css 加 `h2.zh-title{font-size:28px;line-height:1.25;margin:0 0 4px}`，让它视觉上与原来的 h1 完全一样（Playwright 实测 28px、0/4px 外边距不变）；`privacy.css?v=` 从 1 升到 2。tests/quality.test.js 新增回归测试：遍历 sitemap 全部页面，`<h1>` 不得多于 1 个，并锁定该页的 h2.zh-title 写法与 CSS 版本号（改回两个 h1 测试会红，已验证）。375px 复查：页面宽 375 无横向溢出、无资源 404，59 个测试全过。PR 号见 claude/daily-2026-12-17 合并记录。
+- 没做的候选：
+  1. 两本小说的亚马逊链接仍是搜索页（`/s?k=…`），等老板给 ASIN/链接再换（容器无法访问 amazon.com 核实）。
+  2. vetgame/index.html 没有 `<h1>`（两个 `<h2>` 的 id 被游戏脚本引用），改标签级别要连 JS 一起核对，暂不动；about.html 列表里的 Etsy 行内链接只有 31×20px 且链接文字只有「Etsy」一个词，是否改成按钮式入口由老板定。
