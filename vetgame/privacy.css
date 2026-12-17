@@ -2,6 +2,7 @@ body{margin:0;background:#fdf6ec;color:#3b3024;font:17px/1.6 -apple-system,Blink
 main{max-width:680px;margin:0 auto;padding:32px 20px 64px}
 h1{font-size:28px;line-height:1.25;margin:0 0 4px}
 h2{font-size:20px;margin:32px 0 8px}
+h2.zh-title{font-size:28px;line-height:1.25;margin:0 0 4px}
 p,li{margin:0 0 12px}
 .date{color:#7a6a55;font-size:15px}
 a{color:#2f8f7a}
