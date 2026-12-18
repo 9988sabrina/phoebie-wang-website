@@ -265,3 +265,9 @@
 - 没做的候选：
   1. 两本小说的亚马逊链接仍是搜索页（`/s?k=…`），等老板给 ASIN/链接再换（容器无法访问 amazon.com 核实）。
   2. vetgame/index.html 没有 `<h1>`（两个 `<h2>` 的 id 被游戏脚本引用），改标签级别要连 JS 一起核对，暂不动；about.html 列表里的 Etsy 行内链接只有 31×20px 且链接文字只有「Etsy」一个词，是否改成按钮式入口由老板定。
+
+## 2026-12-18
+- 改了什么（修坏掉的东西：导航第 1 项 Practice 页没有 `<head>` / `<body>`）：全站 25 个 sitemap 页面静态 + Playwright 375px 扫描（无横向溢出、无死链、无站内资源 404、无重复 id、无 JS 报错、无 <44px 按钮、无 target=_blank 漏 noopener、无 http:// 链接），再用 html-validate 逐页校验，唯一的结构错误是 practice/index.html 整份文件没有 `<head>`、`</head>`、`<body>`、`</body>`（其余 24 页都有）：12-08 补了 `<html lang>`，但 meta/link/style 直接跟在 `<html>` 后面，`<div class="wrap">` 和脚本直接跟在 `</style>` 后面，全靠浏览器解析器隐式补 head/body。浏览器能渲染，但校验器报 6 条「element not permitted under <html>」，而且以后谁在 `</style>` 前后加一个 `<link>` 或 `<script>` 就可能被塞进错误的区块。补上 `<head>` / `</head><body>` / `</body>`，Playwright 对比改前改后：head 子元素 16 个、body 子元素序列 `div.wrap, script×3, div, button`、10 个 tab 44px、scrollWidth 375、无 JS 报错，完全一致；html-validate 的 6 条结构错误归零。tests/quality.test.js 新增回归测试：遍历 sitemap 全部页面，必须各有且只有一个 `<head>` / `<body>`，顺序为 head → /head → body → /body → /html，且 `<html>` 与 `<head>` 之间不能夹内容（把修复撤掉测试会红，已验证）。纯 HTML + 测试改动，未动 CSS/JS，无需改 `?v=`。60 个测试全过。PR 号见 claude/daily-2026-12-18 合并记录。
+- 没做的候选：
+  1. 两本小说的亚马逊链接仍是搜索页（`/s?k=…`），等老板给 ASIN/链接再换（容器无法访问 amazon.com 核实）。
+  2. practice/index.html 的 10 个 tab `<button>` 没写 `type="button"`（不在 form 里，行为无差，仅校验器提示）；about.html 的 Etsy 行内链接只有「Etsy」一个词、31×20px，是否改成按钮式入口仍由老板定。
