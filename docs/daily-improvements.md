@@ -271,3 +271,9 @@
 - 没做的候选：
   1. 两本小说的亚马逊链接仍是搜索页（`/s?k=…`），等老板给 ASIN/链接再换（容器无法访问 amazon.com 核实）。
   2. practice/index.html 的 10 个 tab `<button>` 没写 `type="button"`（不在 form 里，行为无差，仅校验器提示）；about.html 的 Etsy 行内链接只有「Etsy」一个词、31×20px，是否改成按钮式入口仍由老板定。
+
+## 2026-12-19
+- 改了什么（修坏掉的东西：7 个 `aria-label` 写在读屏软件会忽略的元素上）：全站 25 个 sitemap 页面 html-validate 复查，剩下的真实问题是 `aria-label-misuse`：aria-label 放在没有 role 的 `<div>` / `<strong>` 上时，读屏软件按规范直接忽略，等于这些标签从来没生效过。lesson.html 的进度点 `div#lessonProgress`（子元素本来就 aria-hidden，「Step x of n」文字另有播报）改成 `aria-hidden="true"`；play.html 的 `div.score-grid` 加 `role="group"`；parking-jam.html 的星星 `strong#jam-track` 加 `role="img"`（JS 每关更新的「n of 3 stars on track」从此会被读出，而不是读 ★☆ 符号），`div.jam-stop` 加 `role="group"`；birdpal/index.html 三个装单词按钮的 `div.chips` 加 `role="group"`。html-validate 对这 4 页的 aria-label-misuse 从 7 条归零。tests/quality.test.js 新增回归测试：遍历 sitemap 全部页面，div/span/strong/p 等通用元素带 aria-label 必须同时带 role，并锁定这 7 处写法（撤掉修复测试会红，已验证）。纯 HTML + 测试改动，未动 CSS/JS，无需改 `?v=`。Playwright 375px 实测 4 页宽 375 无横向溢出、无 JS 报错、无站内 404，无障碍树里 score-grid 读作 group "Game score"、jam-track 读作 img "3 of 3 stars on track"。61 个测试全过。PR 号见 claude/daily-2026-12-19 合并记录。
+- 没做的候选：
+  1. parking-jam.js 运行时生成的 5 个停车位 `<div aria-label="Bay n: empty">` 同样没有 role（读屏忽略），要改 JS 并升 `parking-jam.js?v=`，留到下次。
+  2. 两本小说的亚马逊链接仍是搜索页（`/s?k=…`），等老板给 ASIN/链接再换（容器无法访问 amazon.com/etsy.com 核实外链）。
