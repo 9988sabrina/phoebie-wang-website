@@ -246,7 +246,7 @@ h2{font-family:var(--display);font-weight:700;font-size:26px;margin:0;text-align
       <div class="label" data-i18n="todayWord">Today's word</div>
       <div class="word" id="word">Hello!</div>
     </div>
-    <div class="chips" id="chips" aria-label="Pick a word" data-i18n-aria="pickWord"></div>
+    <div class="chips" id="chips" role="group" aria-label="Pick a word" data-i18n-aria="pickWord"></div>
     <form class="add" id="addForm" autocomplete="off">
       <input id="newWord" maxlength="24" placeholder="Pretty bird!" aria-label="Add a new word" data-i18n-ph="newWordPh" data-i18n-aria="addWordAria">
       <button class="ghost" type="submit" data-i18n="add">Add</button>
@@ -292,7 +292,7 @@ h2{font-family:var(--display);font-weight:700;font-size:26px;margin:0;text-align
   <section class="screen" id="teach" hidden>
     <button class="ghost back" data-go="home" data-i18n="home">Home</button>
     <h2 data-i18n="goTeach">Teach Nori with me</h2>
-    <div class="chips" id="teachChips" aria-label="Pick a word" data-i18n-aria="pickWord"></div>
+    <div class="chips" id="teachChips" role="group" aria-label="Pick a word" data-i18n-aria="pickWord"></div>
     <div class="wordbox">
       <div class="label" data-i18n="sayThis">Say this to Nori</div>
       <div class="word" id="teachWord">Hello!</div>
@@ -320,7 +320,7 @@ h2{font-family:var(--display);font-weight:700;font-size:26px;margin:0;text-align
     <div id="lessonSetup" class="screen">
       <div class="card">
         <h3 data-i18n="whichWords">Which words?</h3>
-        <div class="chips" id="lessonWords" aria-label="Words for the lesson" data-i18n-aria="lessonWordsAria"></div>
+        <div class="chips" id="lessonWords" role="group" aria-label="Words for the lesson" data-i18n-aria="lessonWordsAria"></div>
         <p class="err" id="lessonErr" hidden></p>
       </div>
       <div class="card">
