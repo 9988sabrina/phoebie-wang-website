@@ -277,3 +277,9 @@
 - 没做的候选：
   1. parking-jam.js 运行时生成的 5 个停车位 `<div aria-label="Bay n: empty">` 同样没有 role（读屏忽略），要改 JS 并升 `parking-jam.js?v=`，留到下次。
   2. 两本小说的亚马逊链接仍是搜索页（`/s?k=…`），等老板给 ASIN/链接再换（容器无法访问 amazon.com/etsy.com 核实外链）。
+
+## 2026-12-20
+- 改了什么（修坏掉的东西：接着 12-19 的候选 1）：parking-jam.js 每关运行时生成的 5 个停车位 `<div class="bay">` 带 `aria-label`（"Bay n: empty" / "Bay n: red car, 2 of 4 passengers"）但没有 role，读屏软件按规范忽略，等于这些标签从来没读出来过（12-19 只修了静态 HTML 里的 7 处，JS 生成的这 5 个漏了）。在 `bay.className` 之后加一行 `bay.setAttribute("role", "img")`，`parking-jam.js?v=` 从 5 升到 6。tests/quality.test.js 新增回归测试：锁定 bay 的 role=img 写法与 JS 版本号（撤掉修复测试会红，已验证）。Playwright 375px 实测：5 个停车位无障碍树读作 img "Bay 1: empty" … "Bay 5: empty"，页面宽 375 无横向溢出、无 JS 报错、无站内 404。62 个测试全过。PR 号见 claude/daily-2026-12-20 合并记录。
+- 没做的候选：
+  1. 两本小说的亚马逊链接仍是搜索页（`/s?k=…`），等老板给 ASIN/链接再换（容器无法访问 amazon.com/etsy.com 核实外链）。
+  2. about.html 的 Etsy 行内链接只有「Etsy」一个词、31×20px，是否改成按钮式入口由老板定。
