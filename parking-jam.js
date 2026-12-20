@@ -262,6 +262,7 @@
     frame.slots.forEach((s, i) => {
       const bay = document.createElement("div");
       bay.className = "bay" + (s ? " has" : "");
+      bay.setAttribute("role", "img");
       ids.push(s ? s.id : -1);
       if (s) {
         const v = state.vehicles[s.id];
