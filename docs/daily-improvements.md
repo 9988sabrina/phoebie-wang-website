@@ -283,3 +283,9 @@
 - 没做的候选：
   1. 两本小说的亚马逊链接仍是搜索页（`/s?k=…`），等老板给 ASIN/链接再换（容器无法访问 amazon.com/etsy.com 核实外链）。
   2. about.html 的 Etsy 行内链接只有「Etsy」一个词、31×20px，是否改成按钮式入口由老板定。
+
+## 2026-12-21
+- 改了什么（修坏掉的东西：导航第 1 项 Daily Chinese 页把样式和字体链接放在 `<body>` 里）：全站 25 个 sitemap 页面 Playwright 375px 扫描（无横向溢出、无死链、无站内 404、无 JS 报错、无图片缺 alt、无 target=_blank 漏 noopener）+ html-validate 逐页校验，剩下的唯一结构错误是 chinese/index.html 把 Google Fonts 的 `<link rel="preconnect">`、`<link rel="stylesheet">` 和两个大 `<style>` 块（约 400 行）放在 `<body>` 开头而不是 `<head>` 里：校验器报 2 条「`<style>` not permitted under `<body>`」，而且 `preconnect` 写在 body 里几乎没用（浏览器解析到它时已经在请求字体了）。把这 409 行整体移到 `</head>` 之前（顺序不变，层叠顺序不变）。Playwright 改前改后对比：body/.wrap/header/h1/.seal/.toast/button 的字体、颜色、背景、内边距、高度完全一致，styleSheets 仍是 4 个，页面宽 375 无横向溢出，无 JS 报错，无 <44px 按钮；html-validate 对该页的结构错误归零。tests/quality.test.js 新增回归测试：遍历 sitemap 全部页面，`<body>` 内（排除 `<script>` 模板字符串）不得出现 `<style>` 或 stylesheet/preconnect `<link>`，并锁定 chinese/ 的 head 里有 preconnect、字体样式表和 3 个 style 块（撤掉修复测试会红，已验证）。纯 HTML + 测试改动，未动 CSS/JS 文件，无需改 `?v=`。63 个测试全过。PR 号见 claude/daily-2026-12-21 合并记录。
+- 没做的候选：
+  1. 两本小说的亚马逊链接仍是搜索页（`/s?k=…`），等老板给 ASIN/链接再换（容器无法访问 amazon.com/etsy.com 核实外链）。
+  2. about.html 的 Etsy 行内链接只有「Etsy」一个词、31×20px，是否改成按钮式入口由老板定；首页邮件订阅区仍隐藏，要等 `SITE_CONFIG.emailFormAction` 配好表单服务（需开账号，按规则不做）。
