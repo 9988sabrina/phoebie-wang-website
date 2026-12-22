@@ -289,3 +289,9 @@
 - 没做的候选：
   1. 两本小说的亚马逊链接仍是搜索页（`/s?k=…`），等老板给 ASIN/链接再换（容器无法访问 amazon.com/etsy.com 核实外链）。
   2. about.html 的 Etsy 行内链接只有「Etsy」一个词、31×20px，是否改成按钮式入口由老板定；首页邮件订阅区仍隐藏，要等 `SITE_CONFIG.emailFormAction` 配好表单服务（需开账号，按规则不做）。
+
+## 2026-12-22
+- 改了什么（提升首页转化：去掉过期的季节性文案）：全站 25 个 sitemap 页面 Playwright 375px 复扫（无横向溢出、无 JS 报错、无 <44px 的非行内按钮）无新问题；首页 My Super Dad 书带里 12 月初加的 `A Christmas gift for kids.` 今天（12-22）起已不成立——现在下单的纸书很难圣诞前送达，12-25 之后这句直接过期，首页会显得没人维护。改成常青的 `A gift for kids who love comics.`，价格、按钮、Amazon `dp/B0HPM4S3K6` 链接未动。tests/quality.test.js 新增回归测试：书带内不得出现 Christmas / holiday gift / stocking / Black Friday / Cyber Monday 等日历词，并锁定新文案与 Amazon 链接（撤掉修复测试会红，已验证）。纯 HTML + 测试改动，未动 CSS/JS，无需改 `?v=`。Playwright 375px：页面宽 375、无 JS 报错、Buy on Amazon 按钮 177×55。64 个测试全过。PR #106，已 squash 合并。
+- 没做的候选：
+  1. 两本小说的亚马逊链接仍是搜索页（`/s?k=…`），等老板给 ASIN/链接再换（容器无法访问 amazon.com/etsy.com 核实外链）。
+  2. trace.js（首页旧版描「学」字脚本）仍无任何页面引用，属死文件；按规则不删文件，老板点头后可删。
