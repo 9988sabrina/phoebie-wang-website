@@ -722,7 +722,10 @@ function renderCare(){
   $('vcareNo').innerText = L(UI.careNo);
   $('vcareName').innerText = L(UI.careName);
   $('vcareSub').innerText = any ? L(UI.careSub) : L(UI.careResidents);
-  for (i=0;i<PETS.length;i++) $('vpetTab'+i).className = 'pet-tab' + (care.pet === i && any ? ' active' : '') + (isCured(i) ? '' : ' locked');
+  for (i=0;i<PETS.length;i++) {
+    $('vpetTab'+i).className = 'pet-tab' + (care.pet === i && any ? ' active' : '') + (isCured(i) ? '' : ' locked');
+    $('vpetTab'+i).setAttribute('aria-label', L(PETS[i].names)[care.name[i]] + (isCured(i) ? '' : ' 🔒'));
+  }
   $('vpetName').innerText = L(p.names)[care.name[care.pet]] + ' ✎';
   $('vpetName').title = L(UI.nameHint);
   var full = care.done.length >= 5, h = '';
