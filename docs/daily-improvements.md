@@ -295,3 +295,9 @@
 - 没做的候选：
   1. 两本小说的亚马逊链接仍是搜索页（`/s?k=…`），等老板给 ASIN/链接再换（容器无法访问 amazon.com/etsy.com 核实外链）。
   2. trace.js（首页旧版描「学」字脚本）仍无任何页面引用，属死文件；按规则不删文件，老板点头后可删。
+
+## 2026-12-23
+- 改了什么（修坏掉的东西：3 个按钮没有无障碍名称）：html-validate 复扫 25 个 sitemap 页面，vet-game.html 与 vetgame/index.html 各报 41 条 `<button> must have accessible text`，逐个核对：其余都是 JS 在 render() 里填文字的按钮（假阳性），唯独照护室的 3 个宠物切换按钮 `#vpetTab0–2` 内容只有 `<img alt="">`，JS 也从不给它们文字，读屏软件读到的是没有名字的「按钮」。在 render() 的 tab 循环里加 `setAttribute('aria-label', L(PETS[i].names)[care.name[i]] + (isCured(i) ? '' : ' 🔒'))`，名字随改名和中/EN/ES 切换同步，未解锁的带 🔒 与视觉一致。`vet-game.js?v=` 10→11（两页），vetgame/sw.js 缓存列表同步并 `vetgame-v6→v7` 让已安装的 PWA 重新拉取。tests/quality.test.js 新增回归测试：锁定该写法、3 个 icon-only tab、两页的 js 版本号与 sw 缓存名（撤掉修复测试会红，已验证）。Playwright 375px 两页实测（种入已治好 2 只的进度后）：无障碍树读作 button "栗子" / "团子" / "花生 🔒"，切 EN 为 Chestnut / Mochi / Peanut 🔒，改名后同步变 Bramble；无 JS 报错、无站内 404。65 个测试全过。PR #107，已 squash 合并。
+- 没做的候选：
+  1. vetgame/index.html 照护室切到 EN 后 375px 横向溢出到 388px（`.care-top` 内宠物 tab + 名牌挤不下；vet-game.html 同一屏不溢出），改前后都如此，属旧问题，要动 vet-game.css 并升 `?v=` 和 sw 缓存，留到下次；同屏 3 个宠物 tab 高只有 42px（<44px），之前扫描没抓到是因为未治好宠物时 tab 不显示。
+  2. 两本小说的亚马逊链接仍是搜索页（`/s?k=…`），等老板给 ASIN/链接再换。
