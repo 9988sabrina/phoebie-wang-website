@@ -271,9 +271,9 @@
 
 #vetapp .care-card{background:#eef3ea;border-color:#c9d6c2;}
 #vetapp .care-ico{width:96px;height:72px;display:flex;align-items:center;justify-content:center;font-size:44px;flex-shrink:0;}
-#vetapp .care-top{display:flex;align-items:center;gap:8px;margin-bottom:10px;}
+#vetapp .care-top{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:10px;}
 #vetapp .pet-tabs{display:flex;gap:6px;}
-#vetapp .pet-tab{width:54px;height:42px;padding:3px;border-radius:12px;border:2px solid var(--v-line);background:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;}
+#vetapp .pet-tab{width:54px;height:44px;padding:3px;border-radius:12px;border:2px solid var(--v-line);background:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;}
 #vetapp .pet-tab.active{border-color:var(--v-terracotta);background:var(--v-cream);}
 #vetapp .pet-tab img{width:44px;height:33px;display:block;}
 #vetapp .name-tag{font-family:inherit;font-size:15px;font-weight:bold;color:var(--v-ink);background:var(--v-cream);border:1.5px solid var(--v-line);border-radius:999px;padding:6px 12px;cursor:pointer;}
