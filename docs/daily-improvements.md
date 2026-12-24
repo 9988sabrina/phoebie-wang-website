@@ -301,3 +301,9 @@
 - 没做的候选：
   1. vetgame/index.html 照护室切到 EN 后 375px 横向溢出到 388px（`.care-top` 内宠物 tab + 名牌挤不下；vet-game.html 同一屏不溢出），改前后都如此，属旧问题，要动 vet-game.css 并升 `?v=` 和 sw 缓存，留到下次；同屏 3 个宠物 tab 高只有 42px（<44px），之前扫描没抓到是因为未治好宠物时 tab 不显示。
   2. 两本小说的亚马逊链接仍是搜索页（`/s?k=…`），等老板给 ASIN/链接再换。
+
+## 2026-12-24
+- 改了什么（修坏掉的东西：照护室手机横向溢出 + 按钮不足 44px）：昨天候选 1 复现实测——Playwright 375px 种入 3 只已治好的进度后，vetgame/index.html 照护室切 EN 页面宽 388px、ES 381px（`.care-top` 里 3 个宠物 tab + 名牌 + 5 颗爱心挤不下，`.hearts` 又是 `white-space:nowrap`），vet-game.html 同屏虽然 scrollWidth 仍 375 但爱心右边缘到 416px 被卡片裁掉看不见；中文下名牌的「✎」被挤到第二行。改动只有 `vet-game.css` 两行：`.care-top` 加 `flex-wrap:wrap`（放不下时名牌/爱心换到第二行，爱心靠右），`.pet-tab` 高 42→44px（点击区达标）。`vet-game.css?v=12→13`（两页 + sw.js shell 列表），`vetgame-v7→v8` 让已安装的 PWA 重新拉取。tests/quality.test.js 新增回归测试：锁定 flex-wrap、tab 高度 ≥44、两页 css 版本号与 sw 缓存名（撤掉修复测试会红，已验证）。改后 Playwright 375px 两页 × zh/EN/ES：scrollWidth 全部 375，pet-tab 高 44，爱心完整可见，无 JS 报错。66 个测试全过。PR #108，已 squash 合并。
+- 没做的候选：
+  1. 两本小说的亚马逊链接仍是搜索页（`/s?k=…`），等老板给 ASIN/链接再换（容器无法访问 amazon.com/etsy.com 核实外链）。
+  2. 首页邮件订阅区仍隐藏，要等 `SITE_CONFIG.emailFormAction` 配好表单服务（需开账号，按规则不做）。
