@@ -307,3 +307,9 @@
 - 没做的候选：
   1. 两本小说的亚马逊链接仍是搜索页（`/s?k=…`），等老板给 ASIN/链接再换（容器无法访问 amazon.com/etsy.com 核实外链）。
   2. 首页邮件订阅区仍隐藏，要等 `SITE_CONFIG.emailFormAction` 配好表单服务（需开账号，按规则不做）。
+
+## 2026-12-25
+- 改了什么（修坏掉的东西：404 页在子目录路径下无样式、两个按钮都是死链）：全站 25 个 sitemap 页面 Playwright 375px 复扫（无横向溢出、无死链、无站内 404、无 JS 报错、无 <44px 的非行内按钮）无新问题，转去查 sitemap 之外的 404.html。GitHub Pages 把 404.html 的内容原样返回在任何不存在的地址上，而这个页用的是相对路径（`styles.css`、`index.html`、`lesson.html`），所以只要缺失的地址在子目录里（如 `/birdpal/x`、`/practice/old/page`、`/go/xyz`），3 个样式表都会 404（页面退成 Times New Roman、按钮只有 17px 高），「Go Home」指向 `/go/index.html` 这种又不存在的地址——两个按钮全是死链；根目录的 `/nope.html` 才正常。用 Playwright 模拟 Pages 的 404 行为复现后，把 404.html 里全部链接改成根绝对路径（`/styles.css?v=…`、`/`、`/lesson.html`），并补上该页一直缺的 `<link rel="icon" href="/favicon.svg">`（12-12/12-16 修图标时只覆盖了 sitemap 内页面）。没动 CSS/JS 文件，无需升 `?v=`。tests/quality.test.js 新增回归测试：404.html 的所有 href/src 必须是根绝对路径且指向真实文件、图标存在、styles.css 版本号与首页一致（改回相对路径测试会红，已验证）。改后 4 个路径实测：3 个样式表全部加载、按钮 50px 高、Go Home → `/`、Open the Lesson → `/lesson.html`、图标解析到 /favicon.svg。67 个测试全过。PR #109，已 squash 合并。
+- 没做的候选：
+  1. 404.html 的文案「The lesson and game are still here」+「Open the Lesson」仍是 11-05 改版前的旧定位（现在首页主推 Daily Chinese / Printables），按钮是否改成导航四项由老板定。
+  2. chinese/ 课文里逐字点击显示拼音的按钮宽只有 26px（字宽），属阅读流设计，加宽会破坏句子排版，不动；两本小说的亚马逊链接仍是搜索页，等老板给 ASIN。
