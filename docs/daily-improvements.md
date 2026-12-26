@@ -313,3 +313,9 @@
 - 没做的候选：
   1. 404.html 的文案「The lesson and game are still here」+「Open the Lesson」仍是 11-05 改版前的旧定位（现在首页主推 Daily Chinese / Printables），按钮是否改成导航四项由老板定。
   2. chinese/ 课文里逐字点击显示拼音的按钮宽只有 26px（字宽），属阅读流设计，加宽会破坏句子排版，不动；两本小说的亚马逊链接仍是搜索页，等老板给 ASIN。
+
+## 2026-12-26
+- 改了什么（修坏掉的东西：接着 12-25 的候选 1，404 页文案仍是改版前的定位）：全站 25 个 sitemap 页面 67 个测试复跑全过，无新问题；404.html 的正文 `The lesson and game are still here.` 和第二个按钮 `Open the Lesson`（→ /lesson.html）仍是 11-05 改版前「一节数学课 + 游戏」的定位，和同页 meta description（Head home for Daily Chinese or the kids' printables）、首页主 CTA（Start Daily Chinese）自相矛盾——走错路的访客被引到一个首页/导航都不再主推的旧课页。改成 `Daily Chinese and the kids' printables are still here.`，第二个按钮改为 `Start Daily Chinese` → `/chinese/`（导航第 1 项，与首页主 CTA 一致；没有新编内容）。tests/quality.test.js 回归测试同步：锁定新文案与 /chinese/ 链接，禁止旧文案回流（撤掉修复测试会红，已验证）。纯 HTML + 测试改动，未动 CSS/JS，无需升 `?v=`。Playwright 模拟 Pages 在 /birdpal/nope 返回 404.html：375px 宽 375 无横向溢出，两按钮 351×50，/ 与 /chinese/ 均 200，无 JS 报错、无站内 404。67 个测试全过。PR #110，已 squash 合并。
+- 没做的候选：
+  1. 两本小说的亚马逊链接仍是搜索页（`/s?k=…`），等老板给 ASIN/链接再换（容器无法访问 amazon.com/etsy.com 核实外链）。
+  2. lesson.html 现在只剩首页/404 之外的零散入口，是否继续保留在 sitemap 由老板定；首页邮件订阅区仍隐藏，要等 `SITE_CONFIG.emailFormAction` 配好表单服务（需开账号，按规则不做）。
