@@ -319,3 +319,9 @@
 - 没做的候选：
   1. 两本小说的亚马逊链接仍是搜索页（`/s?k=…`），等老板给 ASIN/链接再换（容器无法访问 amazon.com/etsy.com 核实外链）。
   2. lesson.html 现在只剩首页/404 之外的零散入口，是否继续保留在 sitemap 由老板定；首页邮件订阅区仍隐藏，要等 `SITE_CONFIG.emailFormAction` 配好表单服务（需开账号，按规则不做）。
+
+## 2026-12-27
+- 今天无需改动。全站 25 个 sitemap 页面复扫：`node --test` 67 个测试全过；静态扫描全部 .html 的内部 href/src 无死链（只有 go/ 下 8 个已下线、noindex、robots Disallow 的联盟跳转桩仍是 `__AFFILIATE_URL__` 占位，无任何页面引用，属已知待老板批准的事项）；sitemap 25 条全部有文件、无 noindex、canonical 与 sitemap 一致；og:image / canonical 的绝对 URL 全部对应真实文件；CSS/JS `?v=` 全站一致（styles 20261211a、motion 20261116a、anime 20261116b、vet-game 13/11、parking-jam 6）；Playwright 375px：无横向溢出、无 JS 报错（仅容器屏蔽 cdnjs/jsdelivr/fonts 的外链加载失败）、无站内 404、无 <44px 的非行内按钮、无图片缺 alt、`target=_blank` 全带 noopener、无重复 id、无指向不存在锚点的 `#` 链接、无无名按钮；首页数字核对：Parking Jam「60 levels」= parking-jam.js `MAX_LEVEL = 60`，每日中文「1,000 characters in 90 days」与 chinese/index.html 一致；首页/Printables 无过季文案（chinese/ 的圣诞页是按日期自动切换的数据，Jan 4 后自动结束）。没有一件值得单独改的小事，不为改而改。
+- 没做的候选：
+  1. 两本小说的亚马逊链接仍是搜索页（`/s?k=…`），等老板给 ASIN/链接再换（容器无法访问 amazon.com/etsy.com 核实外链与 $1.99 价格）。
+  2. 首页邮件订阅区仍隐藏，要等 `SITE_CONFIG.emailFormAction` 配好表单服务（需开账号，按规则不做）；trace.js 仍是无引用的死文件，老板点头后可删。
