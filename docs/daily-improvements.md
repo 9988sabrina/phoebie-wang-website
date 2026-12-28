@@ -325,3 +325,9 @@
 - 没做的候选：
   1. 两本小说的亚马逊链接仍是搜索页（`/s?k=…`），等老板给 ASIN/链接再换（容器无法访问 amazon.com/etsy.com 核实外链与 $1.99 价格）。
   2. 首页邮件订阅区仍隐藏，要等 `SITE_CONFIG.emailFormAction` 配好表单服务（需开账号，按规则不做）；trace.js 仍是无引用的死文件，老板点头后可删。
+
+## 2026-12-28
+- 今天无需改动。`node --test` 67 个测试全过；在昨天全站复扫的基础上今天重点核对「转化链路」的事实一致性：首页 / Printables / product / about / projects / 页脚的 Etsy 店铺链接全部指向 `etsy.com/shop/PhoebieCreates`，3 个具体 listing 链接（tracing、×11、speed-math）与 Printables 页的 $1.99 标价、首页「Full packs are $1.99」、product.html 侧栏「$1.99 each」一致；免费样页文件实测存在且页数与文案一致（Phoebie-Free-Sample-Page.pdf 1 页 = 「one PDF page」，double-half-try-it-sheet.pdf 2 页 = 「2 pages, free」，Thanksgiving 迷你包 3 页 = 「3 pages」）；My Super Dad 的 Amazon `dp/B0HPM4S3K6` 链接四处一致；邮件订阅区在 `emailFormAction` 为空时正确隐藏（common.js），newsletter.html 已 noindex + 跳转首页。唯一考虑过的改动是 Printables 页价格说明里「Also free: the Thanksgiving math & 中文 mini-pack」在 12 月底略显过季，但它仍属实（免费、可玩可打印），且是该页面通往这个 sitemap 页的唯一站内入口（tests 也锁定了这条链接），删掉会让页面变孤儿，不值得为改而改。
+- 没做的候选：
+  1. 两本小说的亚马逊链接仍是搜索页（`/s?k=…`），等老板给 ASIN/链接再换；Etsy 3 个 listing 链接容器无法打开核实是否仍在售（WebFetch 需老板授权）。
+  2. product.html（Double & half，在 sitemap、可索引）目前没有任何站内页面链接到它，只能靠搜索引擎进入；要不要在 Printables 页加一个入口或把它移出 sitemap，由老板定。
