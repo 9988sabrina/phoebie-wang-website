@@ -331,3 +331,9 @@
 - 没做的候选：
   1. 两本小说的亚马逊链接仍是搜索页（`/s?k=…`），等老板给 ASIN/链接再换；Etsy 3 个 listing 链接容器无法打开核实是否仍在售（WebFetch 需老板授权）。
   2. product.html（Double & half，在 sitemap、可索引）目前没有任何站内页面链接到它，只能靠搜索引擎进入；要不要在 Printables 页加一个入口或把它移出 sitemap，由老板定。
+
+## 2026-12-29
+- 改了什么（修坏掉的东西 + 转化：接着 12-28 的候选 2）：product.html（Double & half，在 sitemap、可索引、带免费 2 页样页 + 两个 Etsy 按钮）全站没有任何页面链接到它，只能靠搜索引擎进入——一个带免费样页→Etsy 链路的页面被白白晾着。在 Printables 页价格说明的「Also free」那句里加上 `double & half multiplication sample`（→ product.html，「2 pages for grades 4 to 5」与该页侧栏「Sample 2 pages, free」及 PDF 实际页数一致），放在 Thanksgiving 迷你包前面。没有新页面、新文件、新编内容；纯 HTML + 测试改动，未动 CSS/JS，无需升 `?v=`。tests/quality.test.js 新增回归测试：Printables 必须链接 product.html 且文案写明 2 pages，样页 PDF 存在，product.html 链接该 PDF（撤掉改动测试会红，已验证）。Playwright 375px：Printables 无横向溢出（scrollWidth 375）、点击新链接到达 product.html（h1 Double & half multiplication）、样页 PDF 200、无 JS 报错；新链接是正文行内文字链接（和同句 Thanksgiving 链接一样），不适用 44px 按钮规则。68 个测试全过。PR #113。
+- 没做的候选：
+  1. 两本小说的亚马逊链接仍是搜索页（`/s?k=…`），等老板给 ASIN/链接再换；Etsy 3 个 listing 链接容器无法打开核实是否仍在售。
+  2. 首页邮件订阅区仍隐藏，要等 `SITE_CONFIG.emailFormAction` 配好表单服务（需开账号，按规则不做）；trace.js 仍是无引用的死文件，老板点头后可删。
