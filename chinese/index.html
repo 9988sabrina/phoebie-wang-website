@@ -419,6 +419,7 @@ rt{font-family:var(--latin);font-size:10.5px;color:var(--soft);font-weight:500}
 .xcard .b,.xlines .b{display:inline-block;border-bottom:1px solid var(--soft);height:1.1em;vertical-align:baseline}
 .b.w3{width:.4in}.b.w4{width:.55in}.b.w5{width:.7in}.b.w6{width:.85in}.b.w8{width:1.1in}.b.w10{width:1.4in}.b.w12{width:1.7in}.b.w14{width:2in}.b.w20{width:3in}.b.w26{width:6.4in}
 .page.xmas .hd .dayno{color:#2e7d4f}
+  .page.ny .hd .dayno{color:#c8102e}
 .rw{display:grid;grid-template-columns:repeat(5,1fr);gap:12px 10px;font-family:var(--hanzi);font-size:24px} .rw>span{display:flex;align-items:center;gap:6px}
 .rs{display:flex;flex-direction:column;gap:12px} .rs>div{display:flex;align-items:baseline;gap:8px} .rs .t{font-family:var(--hanzi);font-size:24px;line-height:1.5;flex:1} .rs .chk{display:flex;gap:4px;white-space:nowrap}
 .rp{font-family:var(--hanzi);font-size:24px;line-height:2;padding:10px 16px;border:1px solid var(--line);border-radius:6px;background:var(--wash)}
@@ -697,7 +698,34 @@ function xTree(n){ const filled=Math.floor(n/50), spots=[]; const rows=[1,2,3,4,
   let id=0; const pts=[[150,62],[132,98],[168,98],[115,138],[150,132],[185,138],[100,180],[135,172],[168,176],[200,182],[88,222],[122,216],[160,220],[198,214],[215,226],[78,262],[112,258],[150,262],[188,256],[222,262]];
   const balls=pts.map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="11" fill="#fff" stroke="#c8102e" stroke-width="${i<filled?3:1.2}"/><text x="${x}" y="${y+3.5}" font-size="9" text-anchor="middle" fill="${i<filled?'#c8102e':'#b3aaa1'}" font-family="sans-serif">${(i+1)*50}</text>`).join('');
   return `<svg viewBox="0 0 300 310" style="width:2.15in;height:2.2in"><polygon points="150,20 40,285 260,285" fill="#eaf3ea" stroke="#2e7d4f" stroke-width="3"/><rect x="135" y="285" width="30" height="20" fill="#8a5a3c"/><polygon points="150,2 156,16 171,16 159,25 164,40 150,31 136,40 141,25 129,16 144,16" fill="${n>=1000?'#e0a800':'#fff'}" stroke="#e0a800" stroke-width="2"/>${balls}</svg>`; }
-function xmasPage(k,p){ const i=k-XMAS_FROM, L=ABC.plan(k).L, n=ABC.charsUpTo(L).length;
+
+/* ---------- 元旦 (Days 33–38 = Dec 30 – Jan 4): the holiday page becomes 元旦中文 ---------- */
+const NY_FROM=33;
+const YW=[['元旦','yuán dàn',"New Year's Day"],['新年快乐','xīn nián kuài lè','Happy New Year'],['倒数','dào shǔ','countdown'],['烟花','yān huā','fireworks'],
+['许愿','xǔ yuàn','to make a wish'],['愿望','yuàn wàng','wish'],['日历','rì lì','calendar'],['时钟','shí zhōng','clock'],
+['贺卡','hè kǎ','greeting card'],['礼物','lǐ wù','gift'],['气球','qì qiú','balloon'],['彩带','cǎi dài','streamers'],
+['敲钟','qiāo zhōng','ring the bell'],['定计划','dìng jì huà','make a plan'],['年糕','nián gāo','rice cake'],['饺子','jiǎo zi','dumplings'],
+['明年','míng nián','next year'],['春节','chūn jié','Spring Festival'],['家人','jiā rén','family'],['朋友','péng you','friend'],
+['早晨','zǎo chén','early morning'],['开始','kāi shǐ','to begin'],['祝福','zhù fú','blessing'],['进步','jìn bù','to improve']];
+const ySong=(t,py,en,l1,l2)=>`<div class="xlines"><p style="font-family:var(--hanzi);font-size:22px;color:var(--red)">${t} <span style="font-family:var(--latin);font-size:11px;color:var(--soft)">${py} · ${en}</span></p><p style="font-family:var(--hanzi);font-size:22px;letter-spacing:2px">${l1}</p><p style="font-family:var(--hanzi);font-size:22px;letter-spacing:2px">${l2}</p><p>Copy the song once:</p><p><i class="b w26"></i></p><p><i class="b w26"></i></p></div><div class="checks"><span><span class="box"></span> Read it aloud 3 times</span><span><span class="box"></span> Clapped / sang it with someone</span></div>`;
+const YTASK=[
+ ['读一读 · 元旦的来源','Read, then answer — no pinyin',`<div class="xlines" style="font-family:var(--hanzi);font-size:19px;line-height:1.9"><p>元旦是一月一日，是新一年的第一天。“元”是开始的意思，“旦”是早晨的意思，合起来就是“新年的第一个早晨”。</p><p>农历正月初一叫作春节。</p></div><div class="xlines"><p>1. 元旦是农历正月初一。（　　） 2. “旦”的意思是早晨。（　　）</p><p>3. 元旦是 <i class="b w3"></i> 月 <i class="b w3"></i> 日。</p></div><div class="note">Write √ or × in the brackets. <span style="display:inline-block;transform:rotate(180deg);color:var(--soft)">Answers: 1 × 2 √ 3 一、一</span></div>`],
+ ['儿歌 · 元旦到','Nursery rhyme',ySong('元旦到','yuán dàn dào',"New Year's Day Is Here",'元旦到，新年好，烟花满天照。','钟声响，彩带飘，大家哈哈笑。')],
+ ['倒数','Count down in Chinese characters',`<div class="xlines"><p>Write the countdown from 十 to 一 — then say it out loud at midnight!</p><p style="font-family:var(--hanzi);font-size:22px">十、<i class="b w3"></i>、<i class="b w3"></i>、<i class="b w3"></i>、<i class="b w3"></i>、<i class="b w3"></i>、<i class="b w3"></i>、<i class="b w3"></i>、<i class="b w3"></i>、一！</p><p style="font-family:var(--hanzi);font-size:20px">零点一到，钟声响了，天空开满烟花。</p><p>Copy the sentence: <i class="b w20"></i></p><p>倒数的时候，我们从 <i class="b w4"></i> 数到 <i class="b w4"></i>。</p></div>`],
+ ['新年愿望','My New Year wishes',`<div class="xlines"><p style="font-family:var(--hanzi);font-size:18px">比如：多读一本书 · 坚持练字 · 学会游泳</p>${[1,2,3].map(i=>`<p>${i}. 新的一年，我想 <i class="b w20"></i>。</p>`).join('')}<p>我的新年愿望是：<i class="b w20"></i>。</p></div><div class="note">Characters you can't write yet → write the pinyin. Read your wishes to the family on New Year's Day.</div>`],
+ ['儿歌 · 倒数三二一','Nursery rhyme',ySong('倒数三二一','dào shǔ sān èr yī','Count Down Three, Two, One','三、二、一，新年到，礼花开放真热闹。','许个愿，送祝福，快乐天天来报到。')],
+ ['新年贺卡','Write a New Year card',`<div class="xcard"><p>亲爱的 <i class="b w5"></i>：</p><p>新年快乐！祝你身体健康，万事如意！</p><p>新的一年，我们一起 <i class="b w10"></i> 吧！</p><p style="text-align:right">你的 <i class="b w5"></i></p></div><div class="note">Give it to someone on 一月一日 and read it to them in Chinese.</div>`],
+];
+function yCal(n){ const goal=1000, pct=Math.min(100,Math.round(n/goal*100));
+  return `<svg viewBox="0 0 220 220" style="width:1.9in;height:1.9in"><rect x="10" y="26" width="200" height="184" rx="14" fill="#fff" stroke="#c8102e" stroke-width="3"/><rect x="10" y="26" width="200" height="46" rx="14" fill="#c8102e"/><rect x="10" y="56" width="200" height="16" fill="#c8102e"/>${[50,80,110,140,170].map(x=>`<rect x="${x-4}" y="12" width="8" height="26" rx="4" fill="#8a1020"/>`).join('')}<text x="110" y="60" font-size="24" text-anchor="middle" fill="#fff" font-family="sans-serif" font-weight="700">2027</text><text x="110" y="150" font-size="74" text-anchor="middle" fill="#c8102e" font-family="serif">元</text><rect x="30" y="178" width="160" height="12" rx="6" fill="#f3e3e5"/><rect x="30" y="178" width="${1.6*pct}" height="12" rx="6" fill="#c8102e"/><text x="110" y="205" font-size="11" text-anchor="middle" fill="#6b625a" font-family="sans-serif">${n} / 1000 · ${pct}%</text></svg>`; }
+function nyPage(k,p){ const i=k-NY_FROM, L=ABC.plan(k).L, n=ABC.charsUpTo(L).length;
+  const ws=[0,1,2,3].map(j=>YW[(i*4+j)%YW.length]); const T=YTASK[i%YTASK.length];
+  const A=`<div class="xw">${ws.map(([w,py,en])=>`<div class="word"><div class="pyl">${py.split(' ').map(s=>`<span>${s}</span>`).join('')}</div><div class="row">${[...w].map(c=>tz(c,'trace')).join('')}</div><div class="row">${[...w].map(()=>tz('')).join('')}</div><div class="en">${esc(en)}</div></div>`).join('')}</div>`;
+  return pg(k,p,'元旦中文',"New Year's Day Chinese",`${sec('A','元旦词语','Trace each New Year word, then write it once — read it aloud as you go',A)}
+   ${sec('B',T[0],T[1],T[2])}
+   ${sec('C','我的 2027 中文目标','My Chinese goal for the new year',`<div style="display:flex;align-items:center;gap:24px">${yCal(n)}<div style="font-size:13px;line-height:1.7"><div style="font-family:var(--hanzi);font-size:20px">我已经认识 <b style="color:var(--red);font-size:30px">${n}</b> 个字了！</div><div style="font-family:var(--hanzi);font-size:18px">新的一年，我要认识 <span style="display:inline-block;width:.75in;border-bottom:1.5px solid #333"></span> 个字。</div><div>Goal of this course: <b>1000</b> characters.</div><div class="checks" style="margin-top:8px"><span><span class="box"></span> Told someone my goal in Chinese</span></div></div></div>`)}`,'ny'); }
+
+function xmasPage(k,p){ if(k>=NY_FROM) return nyPage(k,p); const i=k-XMAS_FROM, L=ABC.plan(k).L, n=ABC.charsUpTo(L).length;
   const ws=[0,1,2,3].map(j=>XW[(i*4+j)%XW.length]); const T=XTASK[i%XTASK.length];
   const A=`<div class="xw">${ws.map(([w,py,en])=>`<div class="word"><div class="pyl">${py.split(' ').map(s=>`<span>${s}</span>`).join('')}</div><div class="row">${[...w].map(c=>tz(c,'trace')).join('')}</div><div class="row">${[...w].map(()=>tz('')).join('')}</div><div class="en">${esc(en)}</div></div>`).join('')}</div>`;
   return pg(k,p,'圣诞中文','Christmas Chinese',`${sec('A','节日词语','Trace each holiday word, then write it once — read it aloud as you go',A)}
